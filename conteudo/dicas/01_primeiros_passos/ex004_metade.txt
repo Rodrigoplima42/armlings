@@ -1,0 +1,3 @@
+O mov com x copia os 64 bits. Troque a letra dos dois registradores.
+~
+A linha é mov w1, w2

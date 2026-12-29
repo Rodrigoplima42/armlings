@@ -1,0 +1,8 @@
+É o laço do exercício 28, com a conferência do exercício 20: pode ser que
+não sobre nenhum.
+~
+Precisa de um rótulo, um cbz para sair, a leitura, a soma, o contador e a
+volta.
+~
+As linhas são um: e depois cbz x1, fim, ldr w4, [x3], #4, add w2, w2, w4,
+sub x1, x1, #1 e b um

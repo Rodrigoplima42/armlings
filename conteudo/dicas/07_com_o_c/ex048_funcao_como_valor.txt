@@ -1,0 +1,6 @@
+São duas linhas: uma que prepara o x0 e outra que chama.
+~
+O número está na memória, no endereço que o x19 guarda, então é um ldr com
+colchetes. A função já está no registrador, e não precisa deles.
+~
+As linhas são ldr x0, [x19] e blr x21

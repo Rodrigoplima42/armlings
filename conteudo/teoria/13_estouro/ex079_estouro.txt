@@ -1,0 +1,29 @@
+A falha mais famosa que existe
+
+    // sp           AAAAAAAA
+    // sp + 8       AAAAAAAA
+    // sp + 16      BBBBBBBB    aqui estava o endereço de volta
+
+Os dados e o controle do programa moram lado a lado na pilha, e nada os
+separa. Quem escreve demais nos dados passa a mandar no controle.
+
+Em 1988, um programa chamado Morris usou uma falha assim para se espalhar
+sozinho e parou boa parte da internet da época. Desde então, ela está entre
+as mais exploradas.
+
+O gets do C lia uma linha sem perguntar quanto cabia. Não havia jeito seguro
+de usá-lo, e ele foi retirado da linguagem em 2011. O strcpy continua lá,
+com o mesmo problema.
+
+Hoje há várias barreiras, uma em cima da outra:
+
+- a pilha não pode ser executada, então não adianta pôr código nela;
+- os endereços mudam a cada vez que o programa roda;
+- um valor vigia a fronteira, e é o assunto do próximo exercício.
+
+Nenhuma delas conserta o defeito. O conserto é este: nunca ler mais do que
+cabe. Linguagens como Rust, Java e Python conferem isso sozinhas a cada
+acesso.
+
+Onde se erra: contar o tamanho e esquecer o zero do fim. Para um texto de 16
+letras com .asciz, são 17 bytes.

@@ -1,0 +1,3 @@
+O b.lo quer dizer "salta se é menor", mas sem levar o sinal em conta.
+~
+O "menor" com sinal é o b.lt

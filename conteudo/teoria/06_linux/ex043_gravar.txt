@@ -1,0 +1,26 @@
+Bits que viram opções
+
+Cada opção é uma potência de dois, então todas cabem em um número só, sem se
+misturar:
+
+    // ESCREVER     00 0000 0001
+    // CRIAR        00 0100 0000
+    // ESVAZIAR     10 0000 0000
+
+É o que o "w" do open do Python pede por baixo. O "a", de acrescentar, troca
+o ESVAZIAR pelo 1024, que faz cada escrita ir para o fim do arquivo.
+
+    .equ LER_E_ESCREVER, 2
+    .equ NO_FIM, 1024
+    mov x5, #LER_E_ESCREVER | NO_FIM    // x5 = 1026
+
+A conta é feita pelo montador, e não pelo processador. A instrução já sai
+com o número pronto.
+
+O 0644 é a permissão, em octal, que é a base 8. O zero na frente diz isso ao
+montador. Cada algarismo são 3 bits: o 6 é ler e escrever, e o 4 é só ler. O
+primeiro vale para o dono do arquivo, o segundo para o grupo, e o último
+para todos os outros.
+
+Onde se erra: esquecer a permissão ao criar. O Linux usa o que estiver no
+x3, e o arquivo pode nascer sem que ninguém consiga abri-lo.

@@ -1,0 +1,29 @@
+Por que o gcc não usa o mul
+
+Uma multiplicação leva uns 3 ciclos do processador, e uma soma com
+deslocamento, 1 ou 2. O compilador conhece esses custos e escolhe o caminho
+mais barato.
+
+    // x * 5     add w0, w0, w0, lsl 2
+    // x * 7     lsl w1, w0, 3    e depois    sub w0, w1, w0
+    // x * 8     lsl w0, w0, 3
+
+Por isso não adianta escrever x << 3 no lugar de x * 8 no seu programa. O
+compilador já faz a troca, e o seu código fica mais difícil de ler.
+
+O gcc escreve os números sem o #, que é opcional. Fora isso, a sintaxe é a
+que você já conhece.
+
+Para ver o Assembly de qualquer programa seu:
+
+    $ aarch64-linux-gnu-gcc -O2 -S programa.c
+
+O -S para antes de montar e deixa um arquivo .s. Há também um site, o
+Compiler Explorer, que mostra o C de um lado e o Assembly do outro, com as
+linhas ligadas por cores.
+
+O -O2 pede que ele capriche. Sem isso, cada variável vai e volta da memória
+a cada linha, e o resultado é comprido e fácil de seguir.
+
+Onde se erra: tentar adivinhar o C linha por linha. Uma linha do C pode
+virar cinco, e cinco podem virar uma. Procure o que o conjunto calcula.

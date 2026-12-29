@@ -1,0 +1,28 @@
+O que é lista[i]
+
+Uma lista não tem nada de especial: são valores do mesmo tamanho, sem espaço
+entre eles. O endereço de qualquer um sai de uma conta só, e por isso ler o
+milésimo é tão rápido quanto ler o primeiro.
+
+    // endereço = começo + posição x tamanho
+
+É também por isso que as posições começam em zero: o primeiro está a zero
+bytes do começo.
+
+    .data
+    notas:
+        .word 7, 9, 4
+    .text
+        adr x5, notas
+        mov x6, #2
+        ldr w7, [x5, x6, lsl #2]    // x7 = 4
+
+O deslocamento só pode ser o do tamanho lido: lsl #3 para um x, lsl #2 para
+um w. Deslocar 3 é multiplicar por 8, e deslocar 2, por 4.
+
+Nada confere se a posição existe. Pedir a de número 50 em uma lista de 4
+traz o que estiver lá, ou derruba o programa se o endereço não for dele. As
+linguagens que avisam fazem um cmp antes de cada leitura.
+
+Onde se erra: esquecer o lsl. O endereço cai no meio de um número e junta
+pedaços de dois vizinhos.

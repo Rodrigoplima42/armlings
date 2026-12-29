@@ -1,0 +1,8 @@
+São quatro linhas: um salto se o x20 for zero, uma conta, e as duas de
+sempre para escrever um texto.
+~
+O salto é um cbz. Não é preciso limpar a letra da memória: a próxima passa
+por cima.
+~
+As linhas são cbz x20, proxima_letra, depois sub x20, x20, #1, adr x0,
+apaga_letra e bl escrever

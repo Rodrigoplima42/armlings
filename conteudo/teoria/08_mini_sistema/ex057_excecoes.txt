@@ -1,0 +1,31 @@
+O que é uma falha de segmentação
+
+Quando uma instrução não pode ser feita, o processador faz quatro coisas
+sozinho:
+
+    // elr_el1     recebe o endereço da instrução
+    // spsr_el1    recebe a situação: as flags e se aceitava avisos
+    // esr_el1     recebe o motivo
+    // e salta para um lugar da tabela que está em vbar_el1
+
+São registradores especiais, que só se leem com mrs e só se mudam com msr.
+Um programa comum nem pode tocar neles.
+
+No Linux, é isso o que acontece quando um programa usa um endereço errado. O
+processador salta para o Linux, que olha o motivo e, em vez de pular a
+instrução, encerra o programa e escreve "falha de segmentação".
+
+O svc usa a mesma porta. Ele é uma falha de propósito: o processador salta
+para a tabela, e o Linux percebe que o motivo foi um pedido.
+
+O eret, de exception return, desfaz tudo: volta para o endereço do elr, na
+situação do spsr.
+
+A função guarda todos os registradores porque foi parar ali sem que ninguém
+a chamasse. O programa interrompido não espera que nenhum deles mude.
+
+Pular a instrução só serve para mostrar. Quem fez a leitura fica com um
+valor qualquer no registrador.
+
+Onde se erra: um defeito dentro da própria deu_errado. Ela chama a si mesma,
+sem fim.

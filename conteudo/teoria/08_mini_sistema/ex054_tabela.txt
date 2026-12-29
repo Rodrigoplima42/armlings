@@ -1,0 +1,29 @@
+Dados no lugar de código
+
+Para acrescentar um comando, agora basta escrever a função e pôr uma linha
+na tabela. A executar não muda mais. O comando ajuda também sai dela, então
+nunca fica desatualizado.
+
+    // tabela:      nome_ajuda      ajuda
+    //              nome_desligar   desligar
+    //              0
+
+A linha com zero marca o fim, como o zero de um texto.
+
+O Linux por dentro é cheio de tabelas assim. O número que você punha no x8 é
+a posição em uma tabela de funções: o svc 64 chama a que está no lugar 64.
+Cada tipo de disco e cada placa de rede também entrega ao Linux uma tabela
+com as suas funções de ler e escrever.
+
+O .quad com um nome guarda o endereço dele, que só o ld conhece. Por isso,
+na tecla b, essas linhas aparecem zeradas.
+
+Tabela de decisões também é o que um compilador faz com um switch comprido:
+no lugar de vinte comparações, uma leitura e um salto.
+
+O .balign 8 antes da tabela é necessário. Os textos acima dela têm tamanhos
+quaisquer, e nesta placa, do jeito que está, um número de 8 bytes só pode
+ser lido de um endereço múltiplo de 8.
+
+Onde se erra: chamar o endereço da linha, e não o que está nela. O
+processador tentaria executar a tabela.

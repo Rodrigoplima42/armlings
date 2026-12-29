@@ -1,0 +1,5 @@
+A primeira mudança é a letra do registrador no ldr.
+~
+A segunda é uma linha nova, logo depois: fcvt, o destino d1 e a origem s1.
+~
+As linhas são ldr s1, [x1], #4 e fcvt d1, s1

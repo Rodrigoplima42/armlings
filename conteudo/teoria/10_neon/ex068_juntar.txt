@@ -1,0 +1,27 @@
+Somar para o lado
+
+Quase tudo no NEON é vertical, pedaço com pedaço. O addv é horizontal, e por
+isso custa um pouco mais. O segredo é usá-lo uma vez só, depois do laço.
+
+    // volta 1    |  4  |  3  |  2  |  1  |
+    // volta 2    |  8  |  7  |  6  |  5  |
+    // v0         | 12  | 10  |  8  |  6  |
+    // addv                            36
+
+É como dividir uma lista de compras entre quatro pessoas: cada uma soma a
+sua parte, e no fim se somam as quatro.
+
+Só funciona porque a ordem da soma não importa. Com números inteiros, é
+sempre verdade. Com vírgula, quase: cada conta arredonda um pouco, e outra
+ordem dá outro último algarismo. Por isso o gcc não faz isso com float por
+conta própria, a menos que se peça com -ffast-math.
+
+Outros da família são o smaxv e o sminv, que acham o maior e o menor pedaço.
+Assim se acha o maior de uma lista: um smax vertical no laço, e um smaxv no
+fim.
+
+O movi v0.4s, #0 no começo é importante. Um registrador v não começa zerado
+por obrigação.
+
+Onde se erra: pôr o addv dentro do laço. O resultado continua certo, mas se
+perde quase todo o ganho.

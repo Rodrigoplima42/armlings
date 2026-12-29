@@ -1,0 +1,26 @@
+Do texto ao programa
+
+O processador só entende números. Cada instrução, como mov x0, #0, é um
+jeito legível de escrever 4 bytes. Trocar uma coisa pela outra é o trabalho
+do as, o montador, e o ld faz do resultado um programa que o Linux sabe
+abrir:
+
+    $ aarch64-linux-gnu-as sair.s -o sair.o
+    $ aarch64-linux-gnu-ld sair.o -o sair
+    $ qemu-aarch64 ./sair
+
+O qemu entra porque o programa é para um processador ARM, e o do seu
+computador provavelmente é outro. Ele lê cada instrução e faz o que um ARM
+faria.
+
+Aqui, tudo isso acontece sozinho quando você salva. A tecla b mostra os
+bytes que cada linha virou.
+
+O _start: é um rótulo, um nome para um lugar do código. O Linux começa por
+ele.
+
+Dali em diante, o processador faz uma instrução depois da outra, de cima
+para baixo. Ele não sabe onde o programa acaba. Se ninguém pedir para sair,
+ele passa da última linha e tenta executar o que houver depois, até cair.
+
+Onde se erra: achar que o fim do arquivo é o fim do programa.

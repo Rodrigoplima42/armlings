@@ -1,0 +1,25 @@
+Cinco chamadas empilhadas
+
+Quando a mais funda é chamada, a pilha tem um par para cada uma das que
+esperam:
+
+    // 5 e a volta para o _start
+    // 4 e a volta para o fatorial
+    // 3 e a volta para o fatorial
+    // 2 e a volta para o fatorial
+
+A do número 1 devolve logo, sem empilhar nada. Aí as outras acordam, uma por
+uma, de baixo para cima: 2 * 1, 3 * 2, 4 * 6 e 5 * 24.
+
+A função não sabe que é recursiva. O bl fatorial é um bl como outro
+qualquer, e o que faz dar certo é cada chamada guardar o que é seu.
+
+Cada nível gasta 16 bytes. A pilha tem uns 8 megabytes, então cabe meio
+milhão deles. Sem o caso que para, ela acaba, e o programa cai: é o stack
+overflow, o estouro da pilha.
+
+Um laço faria a mesma conta sem empilhar nada. A recursão compensa quando o
+problema se divide em vários, como percorrer as pastas de um disco.
+
+Onde se erra: recuperar em ordem diferente da que guardou. O número vai
+parar no x30, e o ret salta para o endereço 2.

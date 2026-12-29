@@ -1,0 +1,4 @@
+É copiar de um registrador para outro. O sp aceita a mesma instrução dos
+demais.
+~
+A linha é mov sp, x0

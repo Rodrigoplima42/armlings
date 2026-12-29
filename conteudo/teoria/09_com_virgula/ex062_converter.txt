@@ -1,0 +1,27 @@
+Copiar bits ou converter o valor
+
+    mov x5, #2
+    fmov d6, x5
+    scvtf d7, x5
+    fmov x8, d7             // x8 = 0x4000000000000000
+
+O d6 ficou com os bits de um 2 inteiro, que lidos como vírgula são um número
+com mais de 320 zeros depois dela. O d7 ficou com 2.0 de verdade.
+
+O nome é comprido porque diz tudo: signed convert to float. O s é de com
+sinal, e existe o ucvtf, sem.
+
+É o que acontece no C quando se escreve (double) soma. E é por isso que, em
+quase toda linguagem, 9 / 2 com inteiros dá 4: sem a conversão, a divisão é
+a dos inteiros, com o sdiv.
+
+Um d guarda com exatidão os inteiros até 9 quatrilhões, que são 2 elevado a
+53. Acima disso ele começa a pular números, porque só há 52 bits para os
+algarismos. O JavaScript usa este formato para tudo, e lá esse limite
+aparece de verdade.
+
+O caminho dos bits também tem uso. É com o fmov que se olha um número por
+dentro, ou se passa um d por um lugar que só aceita x.
+
+Onde se erra: converter depois de dividir. A parte depois da vírgula já se
+perdeu na divisão inteira.

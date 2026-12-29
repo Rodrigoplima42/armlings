@@ -1,0 +1,27 @@
+O que o seu compilador já faz
+
+    // sp           o lugar do texto
+    // sp + 16      o canário
+    // sp + 24      para onde voltar
+
+O gcc e o clang põem isto sozinhos nas funções que têm listas na pilha, com
+a opção -fstack-protector-strong, que quase todas as distribuições ligam.
+Quando o valor não confere, o programa mostra "stack smashing detected" e
+para.
+
+O valor é sorteado a cada vez que o programa começa. Se fosse sempre o
+mesmo, bastaria ao atacante escrevê-lo no lugar certo. Um dos bytes costuma
+ser zero de propósito, porque é onde as funções de texto param de copiar.
+
+Ele não impede o estouro. Só evita que alguém tire proveito dele: o programa
+morre em vez de obedecer.
+
+Os ARM mais novos vão além. O paciasp mistura ao próprio x30 uma assinatura,
+feita com uma chave que só o processador conhece, e o autiasp a confere
+antes do ret. Um endereço trocado não tem a assinatura certa. Os iPhones
+usam isso desde 2018, e é o que o gcc gera com -mbranch-protection=standard.
+
+Você começou com um programa que só sabia sair. Agora sabe o que há por
+baixo de uma função, de um sistema e de um ataque.
+
+Onde se erra: conferir depois do ret. A essa altura, já se saltou.

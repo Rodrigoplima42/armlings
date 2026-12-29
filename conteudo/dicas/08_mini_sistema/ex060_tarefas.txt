@@ -1,0 +1,7 @@
+Cada TODO são duas linhas. No primeiro, copie o sp para o x12 e guarde o x12
+na lista. No segundo, o caminho contrário.
+~
+O endereço na lista é o do exercício 26: [x9, x11, lsl #3]
+~
+No primeiro: mov x12, sp e str x12, [x9, x11, lsl #3]. No segundo: ldr x12,
+[x9, x11, lsl #3] e mov sp, x12

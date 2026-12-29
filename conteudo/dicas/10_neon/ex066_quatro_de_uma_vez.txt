@@ -1,0 +1,3 @@
+O final precisa ser o mesmo nos três registradores.
+~
+Troque .2d por .4s nos três.

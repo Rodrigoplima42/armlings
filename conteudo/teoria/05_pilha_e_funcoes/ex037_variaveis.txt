@@ -1,0 +1,25 @@
+O que é uma variável local
+
+Reservar é só diminuir um número. Não há busca nem lista de espaços livres,
+e por isso as variáveis locais são tão baratas. Devolver também é uma soma,
+e joga tudo fora de uma vez.
+
+    // [sp + 16]    o que era de quem chamou
+    // [sp + 8]     a - b
+    // [sp]         a + b
+
+O lugar não é limpo. Uma variável do C sem valor inicial fica com o que
+sobrou ali de outra função, e esse é o famoso "lixo".
+
+Cada chamada reserva o seu próprio espaço. É por isso que uma função pode
+chamar a si mesma sem que uma chamada passe por cima das variáveis da outra.
+
+Ao voltar, o lugar deixa de ser dela, mas os valores continuam ali por um
+tempo. Devolver o endereço de uma variável local é um erro clássico do C:
+parece funcionar, até a próxima chamada escrever no mesmo lugar.
+
+O tamanho reservado também precisa ser múltiplo de 16. Para 3 números de 8
+bytes, reservam-se 32.
+
+Onde se erra: mexer no sp no meio da função. Tudo o que era [sp, #8] passa a
+ser outra coisa. Os compiladores reservam uma vez só, no começo.

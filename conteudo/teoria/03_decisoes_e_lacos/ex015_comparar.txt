@@ -1,0 +1,28 @@
+Quatro bits de memória
+
+O cmp faz uma subtração e joga o resultado fora. O que fica são quatro
+anotações, chamadas de flags:
+
+    // Z   deu zero, ou seja, os dois eram iguais
+    // N   deu negativo
+    // C   na conta sem sinal, o primeiro era maior ou igual
+    // V   o resultado não coube, na conta com sinal
+
+O salto não compara nada. Ele só lê essas anotações:
+
+    mov x5, #8
+    cmp x5, #8
+    b.ne diferente      // não salta
+    mov x6, #1          // x6 = 1
+    diferente:
+
+A tecla x mostra as flags que cada cmp ligou.
+
+Repare que o código fica ao contrário do que se diria em voz alta. "Se for
+igual, faça" vira "se for diferente, pule". É assim que os compiladores
+escrevem um if.
+
+O b vem de branch, desvio. Sem nada depois, ele salta sempre.
+
+Onde se erra: pôr uma conta com s no fim, como subs, entre o cmp e o salto.
+Ela também mexe nas flags, e o salto passa a decidir por outra coisa.

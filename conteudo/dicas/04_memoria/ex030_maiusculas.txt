@@ -1,0 +1,7 @@
+São duas comparações, cada uma com o seu salto. O montador aceita a letra
+entre aspas: cmp w2, 'a'
+~
+Uma letra não tem sinal, então os saltos são o b.lo, de abaixo, e o b.hi, de
+acima.
+~
+As linhas são cmp w2, 'a' e b.lo proxima, depois cmp w2, 'z' e b.hi proxima

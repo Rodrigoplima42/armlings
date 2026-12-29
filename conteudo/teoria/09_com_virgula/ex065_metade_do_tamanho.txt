@@ -1,0 +1,30 @@
+float e double
+
+    // s    32 bits    uns 7 algarismos certos      float
+    // d    64 bits    uns 16                       double
+    // h    16 bits    uns 3                        _Float16
+
+Ao contrário do x e do w, trocar o nome não basta. Os 32 bits do s1 são
+organizados de outro jeito, com 8 para o expoente e 23 para os algarismos.
+Por isso existe o fcvt.
+
+    .data
+    meio:
+        .single 0.5
+    .text
+        adr x5, meio
+        ldr w6, [x5]        // x6 = 0x3f000000
+
+Se tudo ficasse em float, nem seria preciso converter: o fadd também aceita
+os s, e é mais rápido em listas grandes, porque cabem mais números por vez.
+Jogos e gráficos usam float quase sempre. Ciência e contas longas, double.
+
+O printf do C só recebe double. Quando se passa um float, o compilador põe
+um fcvt no meio sem avisar.
+
+Os programas de inteligência artificial usam números ainda menores, de 16 e
+até de 8 ou 4 bits. A precisão cai, mas cabe um modelo maior na mesma
+memória.
+
+Onde se erra: ler um float com um d e obter um número qualquer, como aqui.
+Ou ler um double com um s, que pega só a metade de baixo.

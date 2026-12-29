@@ -1,0 +1,29 @@
+Empurrar os bits
+
+Cada passo para a esquerda dobra o número, e cada passo para a direita o
+divide por 2:
+
+    mov x5, #5
+    lsl x6, x5, #3      // x6 = 40
+    lsr x6, x6, #2      // x6 = 10
+
+É como acrescentar ou tirar zeros no fim de um número decimal, só que em
+base 2. Os que caem para fora se perdem, e do outro lado entram zeros.
+
+Com um negativo, o zero que entra pela esquerda apaga o sinal. Para ele
+existe o asr, que repete o bit do sinal:
+
+    mov x5, #-40
+    asr x6, x5, #3      // x6 = -5
+
+Pegar um pedaço do meio é tão comum que o ARM faz os dois passos deste
+exercício em uma instrução só. O ubfx recebe de qual bit começar e quantos
+pegar:
+
+    mov x5, #0xABCD
+    ubfx x6, x5, #4, #8     // x6 = 0xbc
+
+Fotos, sons e pacotes da rede vêm cheios de números espremidos assim, e
+abrir cada um deles é deslocar e mascarar.
+
+Onde se erra: usar o lsr com um negativo e receber um número gigante.

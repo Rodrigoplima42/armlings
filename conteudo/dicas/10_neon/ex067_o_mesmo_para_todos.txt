@@ -1,0 +1,3 @@
+O dup tem dois operandos: para onde copiar e o quê.
+~
+A linha é dup v1.4s, w1

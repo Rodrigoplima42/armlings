@@ -1,0 +1,32 @@
+Por que 32
+
+A tabela das letras, chamada ASCII, foi montada nos anos 60 com cuidado:
+cada minúscula tem os mesmos bits da maiúscula, menos um.
+
+    // 'A'   0100 0001
+    // 'a'   0110 0001
+
+Esse bit vale 32. Então dá para trocar de uma para a outra sem somar nem
+tirar, só ligando ou apagando o bit:
+
+    mov w5, 'q'
+    bic w5, w5, #0x20       // x5 = 81
+    orr w5, w5, #0x20       // x5 = 113
+
+O bic, que apaga os bits da máscara, tem uma vantagem sobre o sub: com uma
+letra que já é maiúscula, ele não faz nada.
+
+Conferir se um valor está em uma faixa pede duas comparações, mas os
+compiladores fazem com uma. Eles tiram 'a' do byte e comparam o resultado,
+sem sinal, com 25. O que era menor que 'a' dá a volta e vira um número
+enorme:
+
+    mov w5, ' '
+    sub w6, w5, 'a'
+    cmp w6, #25
+    b.hi fora               // salta
+    mov w5, #0
+    fora:
+
+Onde se erra: esperar que isso funcione com acentos. O "á" são dois bytes, e
+nenhum deles está entre 'a' e 'z'.

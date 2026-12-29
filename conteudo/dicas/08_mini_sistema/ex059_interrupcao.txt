@@ -1,0 +1,6 @@
+É uma linha só, com o msr.
+~
+O comando alarme liga o relógio com msr cntv_ctl_el0, x9. Para desligar,
+muda o último registrador.
+~
+A linha é msr cntv_ctl_el0, xzr

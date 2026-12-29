@@ -1,0 +1,28 @@
+As letras das condições
+
+Os nomes vêm do inglês, e são sempre duas letras:
+
+    // eq   equal              igual
+    // ne   not equal          diferente
+    // gt   greater than       maior
+    // ge   greater or equal   maior ou igual
+    // lt   less than          menor
+    // le   less or equal      menor ou igual
+
+A ordem é a do cmp: primeiro contra segundo.
+
+    mov x5, #3
+    cmp x5, #10
+    b.lt menor          // salta
+    mov x5, #0
+    menor:
+
+As condições vêm em pares opostos, e só um bit da instrução muda de uma para
+a outra: eq e ne, gt e le, lt e ge.
+
+Um b com condição alcança 1 megabyte para cada lado. Um b sem condição
+alcança 128. É a mesma história do exercício 8: o número que diz a distância
+precisa caber nos 32 bits da instrução.
+
+Onde se erra: achar que o contrário de gt é lt. É le, porque, se não é
+maior, pode ser igual.

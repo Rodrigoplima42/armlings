@@ -1,0 +1,30 @@
+Escolher em vez de desviar
+
+O csel é o operador ? : do C em uma instrução. Os dois valores já estão
+prontos, e ele só decide qual copiar.
+
+    mov x5, #7
+    mov x6, #9
+    cmp x5, x6
+    csel x7, x5, x6, lt     // x7 = 7
+
+Sem salto, o processador não precisa adivinhar para onde ir. Quando a
+condição é imprevisível, como em dados embaralhados, isso pode ser várias
+vezes mais rápido.
+
+A família tem outros membros. O cset põe 1 se a condição vale e 0 se não
+vale, e é como se guarda um verdadeiro ou falso:
+
+    mov x5, #7
+    cmp x5, #7
+    cset x6, eq             // x6 = 1
+    cinc x5, x5, eq         // x5 = 8
+
+O cinc soma 1 só se a condição valer. Com ele se conta quantos números de
+uma lista passam em um teste, sem nenhum salto no meio.
+
+Nos ARM antigos, de 32 bits, quase toda instrução podia ter uma condição. Os
+de 64 bits trocaram essa ideia por estas poucas.
+
+Onde se erra: a ordem. O segundo registrador é o do "sim", e o terceiro, o
+do "não".

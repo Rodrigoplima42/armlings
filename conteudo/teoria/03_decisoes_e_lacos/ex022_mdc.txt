@@ -1,0 +1,24 @@
+Por que funciona
+
+Se um número divide 48 e 36, também divide a diferença entre eles, 12. E
+divide o que sobra quando se tira 36 de 48 quantas vezes couber, que é o
+resto. Então dá para trocar o par 48 e 36 pelo par 36 e 12 sem mudar a
+resposta. Os números só diminuem, até um deles virar zero.
+
+    // 48  36
+    // 36  12
+    // 12   0     a resposta é o que ficou à esquerda
+
+Se o primeiro for menor que o segundo, a primeira volta só troca os dois de
+lugar, e o resto segue igual.
+
+O nome é máximo divisor comum. Ele serve para simplificar uma fração e está
+dentro da criptografia que protege os sites.
+
+Você já tem tudo de que um programa precisa: contas, decisões e repetição.
+Nos anos 30, Alan Turing mostrou que uma máquina com pouco mais que isso já
+consegue calcular tudo o que qualquer computador calcula. O que falta é onde
+guardar mais dados, e é a próxima parte.
+
+Onde se erra: reaproveitar o registrador cedo demais. Com poucos nomes à
+mão, vale anotar em um comentário o que cada um guarda em cada momento.

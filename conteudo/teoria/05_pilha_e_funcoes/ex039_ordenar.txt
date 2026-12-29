@@ -1,0 +1,26 @@
+O jeito mais simples, e o mais lento
+
+Este método se chama ordenação por bolhas, porque os maiores vão subindo até
+o fim. Depois da primeira passada, o maior já está no lugar dele, e a
+seguinte pode ignorar o último.
+
+    //  7  -3  12   0   5
+    // -3   7   0   5  12     o 12 chegou ao fim
+    // -3   0   5   7  12
+
+Para 5 números, são no máximo 10 comparações. Para 1000, quase 500 mil. Os
+métodos usados de verdade fazem 1000 com umas 10 mil.
+
+Repare no que a função estraga: do x1 ao x5, todos rascunhos pelo combinado.
+Ela não chama ninguém, então o x30 está a salvo. Por isso não precisa da
+pilha.
+
+O ldp lê 16 bytes com uma instrução só, e na maioria dos processadores custa
+o mesmo que ler 8. Os compiladores juntam leituras vizinhas em pares sempre
+que podem.
+
+O b ordenar, no fim, é um salto para o começo da própria função, e não uma
+chamada. O x30 não muda, e a volta continua certa.
+
+Onde se erra: usar b.lt no lugar de b.le. Com números repetidos, ele troca
+iguais por iguais à toa.

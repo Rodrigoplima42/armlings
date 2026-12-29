@@ -1,0 +1,29 @@
+Comparar até o zero
+
+O zero do fim participa da comparação, e é ele que separa ajuda de ajudar.
+Na sexta letra, um texto tem zero e o outro tem r: são diferentes.
+
+    // a j u d a 0
+    // a j u d a r
+    //           ^ aqui a função descobre
+
+O strcmp do C é esta função. Ele devolve a diferença entre as duas letras em
+vez de 0 ou 1, e assim também serve para pôr em ordem alfabética. Por isso,
+no C, "iguais" é zero, o que confunde todo mundo na primeira vez.
+
+O laço do sistema é este, e não acaba nunca:
+
+    // mostra o >, lê uma linha, faz o que ela pede, repete
+
+É o mesmo de um shell. Em inglês chama-se REPL: read, eval, print, loop.
+
+Repare que o bl executar não corre o risco de encher a pilha, porque a
+função volta antes da próxima linha. Cada nível de função devolve o que
+pegou.
+
+Comparar senhas assim é um erro clássico. A função para na primeira letra
+diferente, e quem mede o tempo da resposta descobre quantas acertou.
+Programas de segurança comparam sempre o texto todo.
+
+Onde se erra: testar o fim antes de testar a diferença. Um texto que é o
+começo do outro passaria por igual.

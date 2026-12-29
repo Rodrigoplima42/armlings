@@ -1,0 +1,33 @@
+A memória não sabe onde um número acaba
+
+São só bytes, um atrás do outro. Quem diz quantos ler é a instrução:
+
+    // ldr  x2    8 bytes    .quad
+    // ldr  w2    4 bytes    .word
+    // ldrh w2    2 bytes    .hword
+    // ldrb w2    1 byte     .byte
+
+Os que leem menos de 8 preenchem o resto com zeros. Para números com sinal
+existem o ldrsw, o ldrsh e o ldrsb, que repetem o sinal.
+
+    .data
+    frio:
+        .word -8
+    .text
+        adr x5, frio
+        ldr w6, [x5]        // x6 = 4294967288
+        ldrsw x7, [x5]      // x7 = -8
+
+Dentro da memória, um número fica com o byte menor na frente. O 0x1234 em um
+.hword vira os bytes 34 e 12. Esse jeito se chama little endian, e é o de
+quase todos os processadores de hoje.
+
+    .data
+    par:
+        .hword 0x1234
+    .text
+        adr x5, par
+        ldrb w6, [x5]       // x6 = 0x34
+
+Onde se erra: ler com o tamanho errado e acertar por sorte. Se o vizinho for
+zero, o resultado sai certo, até o dia em que não for.

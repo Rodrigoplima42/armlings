@@ -1,0 +1,6 @@
+São duas linhas: uma leitura e uma chamada.
+~
+A leitura é um ldr com distância 8. Chamar um endereço que está em um
+registrador é com o blr, do exercício 48.
+~
+As linhas são ldr x1, [x19, #8] e blr x1

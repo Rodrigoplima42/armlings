@@ -1,0 +1,6 @@
+Aperte x e conte quantas voltas o laço dá. São a metade do que deveriam.
+~
+O x4 é o endereço do fim da lista: o começo mais n vezes o tamanho de cada
+número. Quantos bytes tem um long?
+~
+São 8, então o deslocamento é 3: add x4, x0, x1, lsl 3

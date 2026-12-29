@@ -1,0 +1,6 @@
+O endereço para onde o programa saltou é feito de 0x42, que é a letra B.
+~
+O x2 diz ao Linux quantos bytes cabem no lugar reservado. O nome vai de sp
+até sp + 16.
+~
+A linha é mov x2, #16

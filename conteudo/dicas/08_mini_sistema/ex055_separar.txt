@@ -1,0 +1,6 @@
+Para guardar um byte só, é o strb.
+~
+Guardar e depois andar cabem em uma linha, com a forma do exercício 28:
+[x0], #1
+~
+A linha é strb wzr, [x0], #1

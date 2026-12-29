@@ -1,0 +1,3 @@
+Falta uma linha antes do mul, que põe 30 no x2.
+~
+As linhas são mov x2, #30 e mul x3, x1, x2

@@ -1,0 +1,29 @@
+Aos pedaços
+
+O Linux lembra em que ponto do arquivo cada programa parou. Cada leitura
+continua de onde a anterior terminou, e por isso o laço não precisa guardar
+a posição.
+
+    // pede 16   recebe 16
+    // pede 16   recebe 16
+    // pede 16   recebe 16
+    // pede 16   recebe 3
+    // pede 16   recebe 0     acabou
+
+Todo programa que lê arquivos grandes é este laço, com um lugar maior. O cat
+usa uns 128 mil bytes, porque cada svc tem um custo: o processador troca de
+modo, guarda os registradores e volta. Pedir um byte por vez deixa o
+programa centenas de vezes mais lento.
+
+É por isso que as linguagens têm leitura com buffer: elas pedem bastante de
+uma vez e vão entregando aos poucos.
+
+O pedaço pode cortar uma letra acentuada ao meio. Aqui não faz mal, porque
+os bytes saem na mesma ordem em que entraram.
+
+Fechar devolve o número do arquivo. Quando o programa acaba, o Linux fecha
+tudo sozinho, mas um programa que roda por meses e não fecha nada chega ao
+limite de arquivos abertos.
+
+Onde se erra: escrever sempre 16. O último pedaço é menor, e o final sai com
+restos da leitura anterior.

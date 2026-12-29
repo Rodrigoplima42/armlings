@@ -1,0 +1,5 @@
+São três linhas: um salto com condição, uma soma e um salto sem condição.
+~
+Para saltar quando o byte é zero, use o cbz com o w3.
+~
+As linhas são cbz w3, fim, depois add x2, x2, #1 e b volta

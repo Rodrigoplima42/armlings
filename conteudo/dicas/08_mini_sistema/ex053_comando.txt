@@ -1,0 +1,6 @@
+São três linhas: uma comparação e dois saltos.
+~
+O segundo salto é um cbnz: basta olhar uma das letras, porque as duas são
+iguais.
+~
+As linhas são cmp w2, w3, depois b.ne diferentes e cbnz w2, iguais

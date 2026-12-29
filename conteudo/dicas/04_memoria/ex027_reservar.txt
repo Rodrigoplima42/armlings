@@ -1,0 +1,5 @@
+É o str do exercício 25, com o endereço do exercício 26.
+~
+O endereço é [x1, x3, lsl #3], e o que vai ser guardado vem antes dele.
+~
+A linha é str x4, [x1, x3, lsl #3]

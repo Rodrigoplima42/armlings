@@ -1,0 +1,27 @@
+Um texto é uma lista de números
+
+Cada letra tem um número: o A é 65, o B é 66, e o espaço é 32. O montador
+aceita a letra entre aspas simples no lugar do número:
+
+    mov w5, 'A'             // x5 = 65
+    add w5, w5, #1          // x5 = 66
+
+Não há nada na memória que diga "aqui começa um texto". Ou se guarda o
+tamanho em algum lugar, ou se marca o fim com um zero. O C escolheu o zero,
+e a função que conta até ele é a strlen, que você acabou de escrever.
+
+A escolha tem um preço: para saber o tamanho, é preciso andar o texto
+inteiro. E, se o zero faltar, a função segue lendo o que vier depois.
+
+    .data
+    dois:
+        .asciz "oi"
+    .text
+        adr x5, dois
+        ldrb w6, [x5, #2]   // x6 = 0
+
+O ldrb só aceita um w no destino, porque um byte cabe de sobra nele.
+
+Letras com acento ocupam mais de um byte. Para esta contagem, "é" vale 2.
+
+Onde se erra: usar .ascii, sem o z, em um texto que será lido até o zero.

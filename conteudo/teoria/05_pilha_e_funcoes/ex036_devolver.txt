@@ -1,0 +1,26 @@
+Dois tipos de registrador
+
+De x0 a x18, a função chamada pode estragar à vontade. De x19 a x28, ela
+precisa devolver. Cada lado escolhe conforme o caso:
+
+- um valor que não precisa sobreviver a nenhum bl fica nos primeiros, sem
+  custo nenhum;
+- um valor que precisa sobreviver fica do x19 em diante, e a função paga uma
+  ida à pilha no começo e outra no fim.
+
+Um laço que chama uma função a cada volta é o caso clássico do segundo tipo.
+O contador vai no x19, porque a função pode estragar os outros.
+
+Neste exercício havia uma saída mais simples: usar o x9 como rascunho, que
+ninguém espera de volta. É o que um compilador faria. Só vale a pena usar o
+x19 quando a função chama outra e precisa que o valor continue lá depois.
+
+    // stp x19, x20, [sp, #-16]!    os dois de uma vez
+    // ...
+    // ldp x19, x20, [sp], #16
+
+O svc é mais gentil que uma função: o Linux só muda o x0, onde põe a
+resposta. Todos os outros voltam iguais.
+
+Onde se erra: testar com uma função que por acaso não usa aquele
+registrador. O defeito só aparece quando ela muda.

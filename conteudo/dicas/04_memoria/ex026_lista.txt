@@ -1,0 +1,5 @@
+A posição 1 fica 8 bytes adiante, e a posição 2, 16. Falta multiplicar o x3.
+~
+O lsl #3 vai depois do x3, separado por vírgula, antes de fechar o colchete.
+~
+A linha é ldr x4, [x1, x3, lsl #3]

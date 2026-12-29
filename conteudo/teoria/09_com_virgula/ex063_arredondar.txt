@@ -1,0 +1,30 @@
+Por que 19.99 não é 19.99
+
+Em base 10, um terço não acaba: 0.3333. Em base 2, o mesmo acontece com um
+décimo, um quinto e um centésimo. O 19.99 é guardado como o número mais
+próximo que cabe em 52 bits, e a diferença aparece depois de algumas contas.
+
+Há uma instrução para cada jeito de voltar ao inteiro:
+
+    // fcvtzs   corta, na direção do zero
+    // fcvtas   o mais próximo; no meio, para longe do zero
+    // fcvtns   o mais próximo; no meio, para o par
+    // fcvtms   para baixo
+    // fcvtps   para cima
+
+    fmov d5, #2.5
+    fcvtzs x6, d5           // x6 = 2
+    fcvtas x6, d5           // x6 = 3
+    fcvtns x6, d5           // x6 = 2
+
+O (long) do C corta. O round do Python arredonda para o par, e por isso
+round(2.5) dá 2.
+
+Dinheiro não se guarda em número com vírgula. Os sistemas de banco contam em
+centavos, com inteiros, ou usam tipos feitos para isso.
+
+Um número grande demais para o x não derruba nada: ele fica com o maior
+valor possível.
+
+Onde se erra: cortar um resultado que deveria ser exato. Funciona em quase
+todos os casos, e um centavo some nos outros.

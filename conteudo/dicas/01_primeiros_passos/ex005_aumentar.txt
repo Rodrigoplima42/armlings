@@ -1,0 +1,5 @@
+Troque a instrução. O destino também muda de letra.
+~
+O destino tem 64 bits, então é x1. A origem continua w2.
+~
+A linha é sxtw x1, w2

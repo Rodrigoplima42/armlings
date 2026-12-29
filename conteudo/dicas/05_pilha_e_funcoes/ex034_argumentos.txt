@@ -1,0 +1,5 @@
+O primeiro número vai no primeiro registrador da lista, e o segundo, no
+segundo.
+~
+A lista começa no x0: troque x1 por x0, e x2 por x1, só nas duas primeiras
+linhas.

@@ -1,0 +1,25 @@
+O argv, por dentro
+
+O int main(int argc, char **argv) do C é esta pilha. O argc é o que está no
+topo, e o argv é o endereço logo acima. Quem separa as palavras e as põe ali
+é o Linux, a partir do que o shell passou.
+
+Depois da última palavra vem um endereço zero, para marcar o fim. E depois
+dele vem outra lista, a das variáveis de ambiente, como PATH e HOME:
+
+    // [sp]         2
+    // [sp, #8]     o endereço de "./oi"
+    // [sp, #16]    o endereço de "Maria"
+    // [sp, #24]    0
+    // [sp, #32]    o endereço de "HOME=/home/maria"
+
+São endereços, e não os textos. Os textos ficam mais acima, também na pilha.
+
+Tudo chega como texto. Se alguém escrever 42, são os bytes de '4' e '2', e o
+programa que faça a conta para virar número.
+
+A função mostrar não chama ninguém, então o x30 está a salvo. Já o endereço
+do nome precisa atravessar um bl, e por isso foi para o x19.
+
+Onde se erra: ler [sp] depois de já ter guardado algo na pilha. O sp andou,
+e a tabela inteira mudou de lugar.

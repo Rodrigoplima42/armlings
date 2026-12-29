@@ -1,0 +1,7 @@
+São quatro linhas: ler, subtrair, comparar e saltar.
+~
+A leitura está pronta em outro ponto da função, com o mesmo registrador. O
+salto é o de menor, sem sinal.
+~
+As linhas são mrs x12, cntvct_el0, depois sub x12, x12, x11, cmp x12, x10 e
+b.lo esperando

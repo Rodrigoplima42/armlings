@@ -1,0 +1,26 @@
+Aparelhos disfarçados de memória
+
+Quem projeta a placa decide o que há em cada endereço. A maior parte é
+memória comum, mas alguns pedaços são ligados aos aparelhos:
+
+    // 0x08000000    o que organiza os avisos dos aparelhos
+    // 0x09000000    o teclado e a tela
+    // 0x40000000    aqui começa a memória
+
+Guardar em um deles não guarda nada: é um pedido. O nome disso é
+memory-mapped I/O, e é assim em um Raspberry Pi, em um celular e em uma
+geladeira com tela.
+
+O aparelho daqui se chama PL011, e existe de verdade. Ele manda uma letra
+por vez por um fio. É o primeiro que qualquer sistema aprende a usar, porque
+sem ele não dá para saber o que está acontecendo.
+
+O programa começa no endereço 0x40080000, com o processador recém-ligado.
+Nenhum registrador tem um valor combinado, e não existe pilha.
+
+O hvc, no fim, pede para desligar. Quem atende é um programinha que mora na
+própria placa, e aqui é o QEMU que faz o papel dela.
+
+Onde se erra: um endereço errado. Não há Linux para dizer "falha de
+segmentação". O processador para em uma exceção, e em uma placa de verdade a
+tela só fica muda.

@@ -1,0 +1,5 @@
+São duas linhas. A primeira é um mov comum, com o pedaço de baixo.
+~
+A segunda tem três partes: o registrador, o pedaço de cima e lsl #16.
+~
+As linhas são mov x1, #0xD687 e movk x1, #0x12, lsl #16

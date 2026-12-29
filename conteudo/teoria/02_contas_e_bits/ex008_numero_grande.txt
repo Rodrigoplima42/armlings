@@ -1,0 +1,23 @@
+Por que o número não cabe
+
+Nos 32 bits de uma instrução é preciso dizer qual é a operação, qual é o
+registrador de destino e qual é o número. Para o número, no mov, sobram 16.
+
+O k de movk vem de keep, manter: o que não foi trocado fica. Com quatro
+linhas dá para montar qualquer número de 64 bits:
+
+    mov  x5, #0x4444
+    movk x5, #0x3333, lsl #16
+    movk x5, #0x2222, lsl #32
+    movk x5, #0x1111, lsl #48     // x5 = 0x1111222233334444
+
+Quando o número é comprido, há um atalho. O sinal de igual pede ao montador
+que guarde o valor perto do código, e a instrução vai buscá-lo na memória:
+
+    ldr x5, =1000000              // x5 = 1000000
+
+Alguns números grandes passam direto no mov, como 0xFFFF0000, porque são um
+pedaço só, deslocado, ou têm os bits em um padrão que se repete.
+
+Onde se erra: trocar a ordem e usar o movk primeiro. O mov que vem depois
+zera tudo e apaga o pedaço que já estava lá.

@@ -1,0 +1,32 @@
+A mesma comparação, duas leituras
+
+O cmp é um só, e anota o bastante para as duas leituras. Quem escolhe é o
+salto:
+
+    // com sinal:   lt  le  gt  ge
+    // sem sinal:   lo  ls  hi  hs
+
+O lo vem de lower e o hi, de higher. O ls é "lower or same", e o hs, "higher
+or same".
+
+    mov x5, #-1
+    cmp x5, #1
+    b.lt a              // salta
+    mov x6, #0
+    a:
+    cmp x5, #1
+    b.hi b              // salta
+    mov x6, #0
+    b:
+
+O mesmo -1 é menor que 1 em uma leitura e maior que tudo na outra.
+
+Endereços, tamanhos e letras não têm sinal: use lo e hi. Temperaturas,
+saldos e diferenças têm: use lt e gt.
+
+Um truque aproveita isso. Para saber se uma posição está dentro de uma lista
+de 10, bastaria um cmp com 10 e um b.hs: um negativo, lido sem sinal, é
+enorme e também fica de fora.
+
+Onde se erra: comparar o tamanho que uma função devolveu com lo, sem lembrar
+que ela devolve um negativo quando dá errado.

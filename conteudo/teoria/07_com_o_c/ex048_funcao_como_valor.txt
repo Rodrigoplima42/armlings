@@ -1,0 +1,27 @@
+O que é passar uma função
+
+O blr faz o mesmo que o bl, mas tira o destino de um registrador. Quem chama
+nem sabe o nome da função, só o endereço.
+
+É assim que funcionam o qsort do C, que recebe a função de comparar, e o
+clique de um botão, que recebe a função a chamar. E é o que há por baixo dos
+métodos de uma classe:
+
+    // ldr x9, [x0]         o endereço da tabela de funções do objeto
+    // ldr x9, [x9, #16]    a terceira função dela
+    // blr x9
+
+Cada objeto aponta para a tabela da sua classe. A mesma linha chama o latir
+do cachorro ou o miar do gato, conforme a tabela que estiver lá. É o
+polimorfismo das linguagens orientadas a objetos.
+
+O stp x29, x30, [sp, #-48]! abre os 48 bytes de uma vez e já guarda os dois
+primeiros. Os outros vão nos lugares que sobraram. É a forma que os
+compiladores usam.
+
+Como o destino só é conhecido na hora, ataques tentam trocar o endereço
+guardado. Os ARM mais novos têm uma defesa: um blr só pode cair em uma
+função que comece com uma instrução especial, a bti.
+
+Onde se erra: deixar a lista ou o contador em x0 a x18. A função chamada
+pode estragar todos eles.

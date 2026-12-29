@@ -1,0 +1,5 @@
+Deslocar 3 é multiplicar por 8. A primeira linha é x + x * 8.
+~
+Então a conta é x * 9 + 3. Falta resolver x * 9 + 3 = 102.
+~
+Tire 3 de 102 e divida por 9: o número é 11.

@@ -1,0 +1,29 @@
+Comparar com folga
+
+Nenhum dos três números existe em binário. Cada um é o vizinho mais próximo,
+e a soma dos vizinhos não cai exatamente em cima do vizinho do 0.3.
+
+O limite depende do que se está medindo. Para preços, um milésimo já é folga
+demais. Para distâncias entre estrelas, um quilômetro não é nada.
+
+O fcmp preenche as mesmas flags do cmp, e quase todas as condições valem. A
+exceção é o lt, por causa de um valor especial, o NaN:
+
+    fmov d5, xzr
+    fdiv d6, d5, d5         // zero dividido por zero
+    fcmp d6, d5
+    cset x7, lt             // x7 = 1
+    cset x7, mi             // x7 = 0
+    cset x7, vs             // x7 = 1
+
+O NaN quer dizer "não é um número", e nenhuma comparação com ele é
+verdadeira. Nem com ele mesmo. O lt se engana, e o mi não. O vs é verdadeiro
+justamente quando há um NaN no meio.
+
+É assim que se testa um: se um número é diferente de si mesmo, é NaN.
+
+Dividir por zero também não derruba o programa. O resultado é infinito, que
+é outro valor especial.
+
+Onde se erra: usar eq depois de qualquer conta com vírgula. Ele só é seguro
+para um valor que foi copiado, e não calculado.

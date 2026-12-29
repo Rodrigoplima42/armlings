@@ -1,0 +1,30 @@
+Uma instrução indivisível
+
+O ldxr e o stxr funcionam bem com poucos núcleos. Com 64 brigando pelo mesmo
+endereço, quase todos perdem e tentam de novo, e o programa rasteja.
+
+A versão 8.1 do ARM, anunciada no fim de 2014, trouxe instruções que mandam
+a conta até a memória, em vez de trazer o valor até o núcleo:
+
+    // ldadd    soma
+    // ldset    liga bits
+    // ldclr    apaga bits
+    // swp      troca pelo valor novo
+    // cas      troca só se for o valor esperado
+
+Todas devolvem o que havia antes, e isso é a parte que importa. Ler depois
+de somar, em outra instrução, já daria tempo de alguém passar na frente.
+
+Isso se chama operação atômica, do sentido antigo da palavra: o que não se
+divide.
+
+O gcc pergunta ao processador, com o programa rodando, se ele tem essas
+instruções, e escolhe entre os dois caminhos. É o que há por trás do
+std::atomic do C++, do AtomicLong do Java e do Arc do Rust.
+
+O cas, de compare and swap, é o mais geral. Com ele se constrói qualquer um
+dos outros, e listas inteiras que vários threads mexem sem nenhum cadeado.
+
+Onde se erra: usar uma operação atômica para cada passo e achar que o
+conjunto também é. Conferir o saldo e depois sacar são duas, e alguém pode
+entrar no meio.

@@ -1,0 +1,5 @@
+O destino é o x4. O último registrador é aquele de quem se tira, o 17.
+~
+No meio vão os dois que se multiplicam: o resultado e o divisor.
+~
+A linha é msub x4, x3, x2, x1

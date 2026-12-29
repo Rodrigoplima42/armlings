@@ -1,0 +1,22 @@
+O resto, em duas instruções
+
+O % das outras linguagens vira sempre este par:
+
+    mov x5, #100
+    mov x6, #7
+    udiv x7, x5, x6         // x7 = 14
+    msub x7, x7, x6, x5     // x7 = 2
+
+O ARM tem poucas instruções, e cada uma faz pouco. Se algo pode ser feito
+com duas que já existem, não ganha uma terceira. Essa ideia tem nome, RISC,
+e vem do começo dos anos 80. O R da sigla ARM vinha de RISC.
+
+O resto serve para muita coisa: saber se um número é par, dar a volta em uma
+lista circular, separar os algarismos de um número para mostrá-lo na tela.
+
+Dividir é bem mais lento que somar ou multiplicar. Quando o divisor é uma
+potência de dois, os compiladores trocam a divisão por um deslocamento de
+bits, que você vai ver no exercício 14.
+
+Onde se erra: a ordem do msub. O último é o ponto de partida, de quem se
+tira. Trocado, o resultado sai negativo ou enorme.

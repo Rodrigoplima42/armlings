@@ -1,0 +1,25 @@
+Trinta e uma gavetas
+
+Cada registrador guarda um número de 64 bits, que vai até uns 18
+quintilhões. Não há variáveis, nem tipos: para o processador, tudo é número.
+
+São os lugares mais rápidos do computador, e no ARM toda conta passa por
+eles. O resto fica na memória, que é enorme, mas mais lenta.
+
+    mov x5, #9      // x5 = 9
+    mov x5, #3      // x5 = 3
+
+O valor antigo some sem aviso.
+
+Alguns têm um uso combinado, que você vai ver aos poucos: o x8 leva o número
+do pedido ao Linux, e o x30 guarda para onde uma função deve voltar. Mais
+dois ficam fora da numeração. O sp cuida da pilha, e o xzr sempre vale zero:
+tudo o que se escreve nele some.
+
+    mov x5, xzr     // x5 = 0
+
+Os processadores de Intel e AMD têm só 16 registradores. Com o dobro, o ARM
+precisa ir menos vezes à memória.
+
+Onde se erra: usar um número que não existe, como x31. O montador pensa que
+é o nome de outra coisa e reclama que não o conhece.

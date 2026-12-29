@@ -1,0 +1,31 @@
+Antes ou depois
+
+Há dois jeitos de montar um laço. Se a conferência fica no fim, ele roda
+pelo menos uma vez, como o do while do C. Se fica no começo, pode não rodar
+nenhuma, como o while.
+
+    // while:     confere, sai ou faz, volta
+    // do while:  faz, confere, volta ou sai
+
+Os compiladores misturam os dois: conferem uma vez na entrada e depois usam
+a forma do fim, que tem um salto a menos em cada volta. É o que você acabou
+de montar.
+
+O cbz vem de compare and branch if zero. O cbnz é o contrário, e salta se
+não for zero:
+
+    mov x5, #3
+    menos:
+    sub x5, x5, #1
+    cbnz x5, menos
+    mov x6, x5          // x6 = 0
+
+Nenhum dos dois lê nem muda as flags. Repare que, com eles, o sub do laço
+nem precisa do s.
+
+Uma lista vazia, um texto sem letras, um arquivo sem linhas: o caso do zero
+é o que mais escapa nos testes, porque ninguém lembra de experimentá-lo.
+
+Onde se erra: contar até zero com ne e começar já no zero, ou abaixo dele. O
+contador precisa dar a volta por todos os números de 64 bits, o que levaria
+séculos.

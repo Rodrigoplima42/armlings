@@ -1,0 +1,6 @@
+O x3, que é o limite, é o escolhido quando a condição é verdadeira. Quando é
+que o volume precisa ser trocado por ele?
+~
+Ele precisa ser trocado quando passa do limite, ou seja, quando é maior.
+~
+Troque lt por gt nos dois lugares.

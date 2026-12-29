@@ -1,0 +1,29 @@
+Uma rua cheia de casas
+
+A memória é como uma rua: cada byte é uma casa, e o endereço é o número
+dela. O adr diz o número da casa. O ldr abre a porta.
+
+    .data
+    ano:
+        .quad 1984
+    .text
+        adr x5, ano
+        ldr x6, [x5]        // x6 = 1984
+
+O nome vem de load register, carregar um registrador. Um registrador com um
+endereço é o que outras linguagens chamam de ponteiro.
+
+O programa é dividido em partes. A .text tem o código e não pode ser mudada.
+A .data tem os dados que começam com um valor.
+
+Um endereço tem 64 bits e não cabe em uma instrução de 32. Por isso o adr
+guarda a distância entre ele e o dado, que pode ser de até 1 megabyte. Em
+programas maiores, os compiladores usam duas instruções no lugar dele: um
+adrp, que chega perto, e um add, que acerta o resto.
+
+Quando o dado está perto, dá para ler direto pelo nome, sem o adr:
+
+    // ldr x6, ano
+
+Onde se erra: usar o mov para ler. Ele nunca vai à memória, e o programa
+segue com uns 4 milhões no lugar da resposta.

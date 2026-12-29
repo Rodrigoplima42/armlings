@@ -1,0 +1,28 @@
+O que um print faz por baixo
+
+Um número e o texto dele são coisas diferentes. O 2026 cabe em dois bytes. O
+texto "2026" são quatro: 50, 48, 50 e 54.
+
+    // 2026 / 10 = 202   resto 6
+    //  202 / 10 =  20   resto 2
+    //   20 / 10 =   2   resto 0
+    //    2 / 10 =   0   resto 2
+
+Os algarismos saem do último para o primeiro, então o texto é montado de
+trás para a frente. Começar pelo fim do lugar reservado resolve isso sem ter
+que inverter nada depois.
+
+O maior número de 64 bits tem 20 algarismos. Por isso os 20 bytes.
+
+O caminho de volta, de texto para número, é o contrário: tira-se '0' de cada
+letra, e a cada passo multiplica-se o que já se tem por 10.
+
+    mov w5, '7'
+    sub w5, w5, '0'         // x5 = 7
+
+Trocando o 10 por 2 ou por 16, sai o número em binário ou em hexadecimal. Em
+hexadecimal, as letras de A a F não vêm logo depois do '9' na tabela, e
+precisam de uma conta à parte.
+
+Onde se erra: conferir se acabou antes de escrever o primeiro algarismo. O
+número 0 sairia vazio, e por isso a conferência fica no fim do laço.

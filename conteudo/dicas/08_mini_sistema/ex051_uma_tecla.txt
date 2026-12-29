@@ -1,0 +1,6 @@
+São duas linhas: um ldr do estado e um tbnz.
+~
+O endereço do estado é [x9, #ESTADO], e o lugar para onde voltar é a própria
+ler_letra.
+~
+As linhas são ldr w10, [x9, #ESTADO] e tbnz w10, #4, ler_letra

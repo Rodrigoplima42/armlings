@@ -1,0 +1,9 @@
+O w2 é uma letra da senha, o w3 é um byte do segredo, e o eor junta a letra
+com o w5, que vale 85, ou 0x55.
+~
+O eor aplicado duas vezes volta ao começo. Então letra = segredo eor 0x55.
+~
+O primeiro é 0x37 eor 0x55 = 0x62, que é a letra b. O segundo dá 0x72, que é
+r.
+~
+Arm, em inglês, é uma parte do corpo. Sem o acento e sem a cedilha: braco

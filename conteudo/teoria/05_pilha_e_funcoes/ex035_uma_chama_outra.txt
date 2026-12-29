@@ -1,0 +1,25 @@
+Folhas e galhos
+
+Uma função que não chama ninguém é uma folha: o x30 dela nunca muda, e ela
+não precisa da pilha. A dobro é assim. Toda outra precisa guardá-lo.
+
+Por isso quase toda função em um programa compilado para ARM começa e
+termina com o mesmo par de linhas:
+
+    // stp x29, x30, [sp, #-16]!
+    // mov x29, sp
+    // ...
+    // ldp x29, x30, [sp], #16
+    // ret
+
+Como a pilha anda de 16 em 16, sobra lugar para um segundo registrador, e o
+escolhido é o x29. Ele guarda onde estava a pilha quando a função começou.
+Cada função salva o da anterior, e isso forma uma corrente: seguindo os x29
+guardados, um depurador descobre quem chamou quem. É daí que sai a lista de
+chamadas que aparece quando um programa quebra.
+
+O primeiro bl estraga o x30, mas não o que está na pilha. Entre guardar e
+recuperar, dá para chamar quantas funções quiser.
+
+Onde se erra: a função funciona, e um dia alguém põe nela uma chamada a
+mais. O programa passa a travar em um ret que ninguém mexeu.

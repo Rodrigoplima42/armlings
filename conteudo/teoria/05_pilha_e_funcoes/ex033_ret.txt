@@ -1,0 +1,24 @@
+Como ele sabe para onde voltar
+
+Com um b, não haveria volta: a função pode ser chamada de vários lugares. O
+bl, de branch with link, anota antes de saltar. Ele põe no x30 o endereço da
+linha seguinte, e o ret salta para o endereço que estiver no x30.
+
+    // bl dobro     x30 = endereço da próxima linha, e salta para dobro
+    // ret          salta para o endereço que está no x30
+
+O x30 também atende por lr, de link register.
+
+Nos processadores de Intel, esse endereço vai direto para a pilha. No ARM
+ele fica em um registrador, e uma função simples não precisa tocar na
+memória para ir e voltar. A conta chega quando uma função chama outra, que é
+o assunto do exercício 35.
+
+As funções ficam depois da saída do programa. Se a dobro estivesse logo
+abaixo do mov x1, x0, o processador entraria nela sem que ninguém chamasse.
+
+O _start não é uma função. Ninguém deu bl nele, então o x30 não tem para
+onde voltar, e o programa acaba com o svc.
+
+Onde se erra: trocar o bl por b. A função roda do mesmo jeito, mas o ret vai
+para onde o x30 apontava antes, que pode ser qualquer lugar.

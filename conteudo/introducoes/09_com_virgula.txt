@@ -1,0 +1,13 @@
+Parte avançada
+
+O curso básico acabou, e você já sabe ler e escrever Assembly. Daqui em
+diante são assuntos separados, para ir mais fundo:
+
+- 61 a 65: números com vírgula
+- 66 a 70: NEON, que faz várias contas com uma instrução
+- 71 a 75: ler o que o gcc gera, e descobrir o que o C fazia
+- 76 a 78: dois threads mexendo no mesmo lugar
+- 79 e 80: estouro de buffer, como acontece e como se proteger
+
+O Linux está de volta, e quase tudo roda como no começo do curso. Não
+precisa seguir a ordem: aperte l para escolher.

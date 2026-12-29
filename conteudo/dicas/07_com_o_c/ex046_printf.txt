@@ -1,0 +1,5 @@
+Só muda o registrador de destino do ldr.
+~
+O preço é o primeiro número com vírgula, então vai no primeiro dos d.
+~
+A linha é ldr d0, [x9]

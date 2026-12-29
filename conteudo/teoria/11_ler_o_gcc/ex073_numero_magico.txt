@@ -1,0 +1,27 @@
+Dividir multiplicando
+
+Multiplicar por 1/3 é o mesmo que dividir por 3. Só que 1/3 não é inteiro. O
+truque é usar uma fração com um denominador fácil:
+
+    // 1/3  é quase  2863311531 / 8589934592
+    //                            2 elevado a 33
+
+Dividir por 2 elevado a 33 é um deslocamento. Sobra uma multiplicação e um
+lsr, no lugar de uma divisão, que pode levar umas dez vezes mais tempo.
+
+O erro da aproximação é tão pequeno que nunca muda o resultado, para nenhum
+número de 32 bits. O compilador prova isso antes de usar o truque.
+
+Cada divisor tem o seu número mágico. Quando aparecer uma multiplicação por
+um valor enorme e sem sentido, seguida de um deslocamento, desconfie de uma
+divisão. A conta para descobrir é a que você fez: 2 elevado ao deslocamento,
+dividido pelo número.
+
+O umull multiplica dois w e devolve 64 bits, sem perder nada. Com um mul
+comum, a parte de cima, que é justamente a que interessa, sumiria.
+
+Só dá para fazer isso quando o divisor está escrito no programa. Se ele só é
+conhecido com o programa rodando, o gcc usa o udiv.
+
+Onde se erra: achar que é alguma conta secreta. Números assim aparecem em
+quase todo programa, porque até mostrar um número na tela pede divisões.

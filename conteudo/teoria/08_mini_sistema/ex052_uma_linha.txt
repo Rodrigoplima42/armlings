@@ -1,0 +1,28 @@
+Como se apaga uma letra
+
+O aparelho só sabe escrever. Não existe "apagar". O que existe é uma letra
+especial, o \b, que faz a posição de escrita voltar uma casa, sem limpar
+nada. O truque são três letras:
+
+    // \b      volta, e fica em cima da letra errada
+    // espaço  cobre a letra, e avança
+    // \b      volta de novo
+
+É o que todo terminal faz quando você apaga.
+
+Na memória, basta diminuir o contador. A letra continua lá, mas ninguém mais
+a olha, e a próxima a substitui. No fim, o zero é posto logo depois da
+última que vale.
+
+O Enter também surpreende. O teclado manda 13, o \r, e um arquivo tem 10, o
+\n. O 13 vem das máquinas de escrever, em que voltar o carro e rodar o papel
+eram movimentos separados. Por isso a função aceita os dois.
+
+O LIMITE evita que uma linha comprida passe do lugar reservado. Quando ele
+chega, as letras são ignoradas.
+
+O conjunto disso, no Linux, se chama tty, e o código dele é famoso por ser
+um dos mais antigos e difíceis do sistema.
+
+Onde se erra: esquecer de conferir o zero. O contador vira -1, e a próxima
+letra é guardada antes do começo da linha.

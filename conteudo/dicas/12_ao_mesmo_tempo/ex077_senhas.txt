@@ -1,0 +1,3 @@
+A linha está no enunciado, já com os registradores certos.
+~
+A linha é ldadd x1, x2, [x0]

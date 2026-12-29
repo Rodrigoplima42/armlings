@@ -1,0 +1,6 @@
+O ls é o "menor ou igual" sem sinal. Que números, depois de perder 10, ficam
+entre 0 e 10?
+~
+Um número menor que 10 fica negativo e, lido sem sinal, é enorme.
+~
+O menor é 10, e o maior, 20.

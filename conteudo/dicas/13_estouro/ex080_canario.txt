@@ -1,0 +1,8 @@
+São cinco linhas: ler a cópia, pegar o endereço do original, ler o original,
+comparar e saltar.
+~
+Use o x9 e o x10. O começo da função já mostra como se lê a variável
+canario.
+~
+As linhas são ldr x9, [sp, #16], adr x10, canario, ldr x10, [x10], cmp x9,
+x10 e b.ne estouro

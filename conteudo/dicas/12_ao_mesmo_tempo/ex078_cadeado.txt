@@ -1,0 +1,3 @@
+É uma linha só, da mesma família da que está depois do stxr.
+~
+A linha é cbnz w1, tenta

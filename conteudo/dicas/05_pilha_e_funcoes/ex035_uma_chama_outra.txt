@@ -1,0 +1,6 @@
+São as duas linhas do exercício 32, agora com o x30.
+~
+Para guardar, o sp anda antes: [sp, #-16]! Para recuperar, depois: [sp], #16
+~
+As linhas são str x30, [sp, #-16]! no começo e ldr x30, [sp], #16 antes do
+ret.

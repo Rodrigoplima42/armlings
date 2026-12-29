@@ -1,0 +1,26 @@
+Três lugares em cada conta
+
+Como o destino é separado, os dois valores da conta continuam como estavam:
+
+    mov x5, #10
+    mov x6, #4
+    add x7, x5, x6      // x7 = 14, x5 = 10
+    sub x7, x5, #1      // x7 = 9
+
+O último pode ser um número pequeno, até 4095. E o destino pode ser um dos
+dois valores, se você não precisar mais dele. É assim que se soma 1 a um
+contador:
+
+    mov x5, #10
+    add x5, x5, #1      // x5 = 11
+    neg x5, x5          // x5 = -11
+
+O neg troca o sinal. Para o processador, ele nem existe: é um sub com o xzr
+no lugar do primeiro valor. O ARM tem vários desses apelidos, e a tecla b
+mostra que os bytes são os mesmos.
+
+Todas as instruções têm 4 bytes, das mais simples às mais complicadas. Isso
+deixa o processador mais simples e econômico, e é um dos motivos de quase
+todo celular usar um ARM.
+
+Onde se erra: na soma, a ordem não importa. Na subtração, importa.

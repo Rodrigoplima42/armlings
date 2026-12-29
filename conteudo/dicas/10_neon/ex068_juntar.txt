@@ -1,0 +1,6 @@
+Aperte x e veja quais são as quatro somas no fim do laço.
+~
+O destino e a origem são o mesmo registrador, com nomes diferentes: s0 e
+v0.4s
+~
+A linha é addv s0, v0.4s

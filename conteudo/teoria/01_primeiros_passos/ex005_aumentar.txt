@@ -1,0 +1,27 @@
+Como se escreve um negativo
+
+Não há lugar para o sinal de menos em um registrador, só para bits. O
+combinado é dar a volta: abaixo do zero vem o maior número de todos. O -1
+são todos os bits ligados, e o -2 é um a menos.
+
+    // -1 em 32 bits:            ffffffff
+    // -1 em 64 bits:    ffffffffffffffff
+
+Quem olha o primeiro bit sabe se é negativo. Para aumentar o tamanho sem
+mudar o valor, esse bit precisa ser repetido para a esquerda. É o que o sxtw
+faz. O nome vem de sign extend word: estender o sinal de uma palavra, que
+aqui são 32 bits.
+
+    mov w5, #-1
+    sxtw x6, w5     // x6 = -1
+    mov w6, w5      // x6 = 4294967295
+
+Com um número positivo, os dois dão o mesmo resultado. Por isso o engano
+pode passar meses escondido em um programa, até aparecer o primeiro
+negativo.
+
+O sxtb e o sxth fazem isso com 8 e com 16 bits, e o uxtb e o uxth preenchem
+com zeros.
+
+Onde se erra: usar um int do C como posição de uma lista sem estendê-lo. Com
+-1, o endereço vai parar 32 gigabytes adiante.

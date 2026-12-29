@@ -1,0 +1,5 @@
+São três linhas: a diferença, a comparação e o cset com outra condição.
+~
+A comparação passa a ser entre o d4, a diferença, e o d5, o limite.
+~
+As linhas são fabd d4, d2, d3, depois fcmp d4, d5 e cset x1, mi

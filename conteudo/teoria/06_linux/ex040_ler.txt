@@ -1,0 +1,25 @@
+Tudo é um número de arquivo
+
+Para o Linux, o teclado e a tela são arquivos já abertos quando o programa
+começa:
+
+    // 0    entrada: o teclado
+    // 1    saída: a tela
+    // 2    erros: também a tela
+
+O programa nem sabe se é mesmo um teclado. Se alguém rodar com < dados.txt,
+o 0 passa a ser o arquivo, e nada muda no código.
+
+A chamada espera até a pessoa apertar Enter, e o Enter vem junto, como um
+byte 10. Por isso "Ana Clara" devolve 10, e não 9.
+
+Ela pode devolver menos do que você pediu, e isso não é um erro. É só o que
+havia no momento. Zero quer dizer que acabou: a pessoa apertou Ctrl+D ou o
+arquivo chegou ao fim.
+
+O número 50 protege o que vem depois na memória. Se alguém digitar 200
+letras, o Linux entrega 50 e deixa o resto para a próxima leitura.
+
+Onde se erra: pedir mais do que o lugar reservado. O Linux acredita no x2,
+escreve por cima do vizinho, e essa é a origem de muitas falhas de
+segurança. O exercício 79 mostra uma.

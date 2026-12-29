@@ -1,0 +1,27 @@
+Perguntar sem parar
+
+O programa pergunta ao aparelho, milhões de vezes por segundo, se já há uma
+tecla. Isso se chama espera ocupada, ou polling. É simples e funciona, mas o
+processador trabalha a toda para não fazer nada, e a bateria sente.
+
+A outra saída é o aparelho avisar quando houver algo. Você vai montar isso
+no exercício 59.
+
+Cada bit do estado responde a uma pergunta:
+
+    // bit 3    ainda está mandando a letra anterior
+    // bit 4    não há tecla para ler
+    // bit 5    não cabe mais nada para mandar
+
+Em uma placa de verdade, escrever também precisaria esperar, olhando o bit
+5: o fio é lento, e o processador, rápido. O QEMU aceita tudo na hora, então
+aqui não faz falta.
+
+Há uma sutileza na leitura. Ler a tecla também a tira da fila do aparelho.
+Se você ler duas vezes, recebe duas teclas. Por isso o C tem a palavra
+volatile, que proíbe o compilador de juntar ou repetir leituras desses
+endereços.
+
+O tbnz vem de test bit and branch if not zero. O tbz é o contrário.
+
+Onde se erra: testar o bit errado. O programa trava, ou lê zeros.

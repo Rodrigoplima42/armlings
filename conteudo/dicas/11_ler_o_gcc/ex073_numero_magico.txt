@@ -1,0 +1,6 @@
+Deslocar 35 é dividir por 2 elevado a 35, que é 34359738368. Compare esse
+número com o que multiplica.
+~
+34359738368 dividido por 3435973837 dá quase exatamente um número redondo.
+~
+Ela divide por 10.

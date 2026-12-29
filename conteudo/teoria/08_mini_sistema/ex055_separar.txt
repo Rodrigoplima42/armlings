@@ -1,0 +1,28 @@
+Dois textos no mesmo lugar
+
+Nada foi copiado. A linha continua onde estava, e só um byte mudou:
+
+    // e c o _ b o m _ d i a 0
+    // e c o 0 b o m _ d i a 0
+    // ^       ^
+    // x20     x21
+
+Quem lê a partir do primeiro para no zero novo. Quem lê a partir do segundo
+vai até o antigo.
+
+O strtok do C faz isso, e pelo mesmo motivo é traiçoeiro: ele estraga o
+texto original. Aqui não há problema, porque a linha não vai ser usada de
+novo.
+
+Copiar pediria um lugar para a cópia, e aqui não há quem o forneça. Não
+existe malloc em uma placa vazia. Se você quiser um, vai ter que escrevê-lo.
+
+Cada comando recebe no x0 o endereço do resto, e faz com ele o que quiser: o
+eco o escreve, e o soma, no próximo exercício, o transforma em números. É o
+mesmo combinado das funções, usado para algo maior.
+
+Quando não há espaço nenhum, a função devolve o endereço do zero final, que
+é um texto vazio. Assim, quem recebe não precisa de um caso especial.
+
+Onde se erra: usar str no lugar de strb. Ele guarda 4 bytes, e apaga as três
+primeiras letras do que vem depois.

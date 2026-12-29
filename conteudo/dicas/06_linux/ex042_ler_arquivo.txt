@@ -1,0 +1,6 @@
+Cada TODO é uma linha só.
+~
+No primeiro, use o cbz com o registrador que tem a quantidade lida. No
+segundo, o salto não tem condição.
+~
+As linhas são cbz x0, acabou e b ler

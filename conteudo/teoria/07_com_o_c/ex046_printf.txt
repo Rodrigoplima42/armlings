@@ -1,0 +1,28 @@
+Duas filas
+
+O printf recebe o x0 com o formato e depois lê o que o formato pedir: a cada
+%d, o próximo dos x, e a cada %f, o próximo dos d. São filas separadas, e
+uma não gasta o lugar da outra.
+
+    // printf("%d %f %d", 5, 1.5, 7)
+    //   x0 = formato   x1 = 5   d0 = 1.5   x2 = 7
+
+Com o preço no x2, o d0 fica com o que já estava nele. O programa não cai,
+só mostra um número qualquer. O compilador do C avisa quando o tipo não
+combina com o formato. Aqui, ninguém avisa.
+
+O adrp e o add fazem o papel do adr, para um nome que pode estar longe. O
+primeiro chega ao começo do bloco de 4096 bytes em que o nome está, e o
+:lo12: é o resto, os 12 bits finais do endereço. Com a biblioteca do C
+junto, o programa tem centenas de milhares de bytes, e o adr poderia não
+alcançar.
+
+O main é uma função comum: o C o chamou, e ele chama o printf. Por isso
+guarda o x30 e termina com ret. O que ele devolve no x0 vira o código de
+saída.
+
+O .balign 8 põe o preço em um endereço múltiplo de 8, depois de um texto de
+tamanho qualquer.
+
+Onde se erra: esquecer o zero no fim do formato. O printf segue lendo e
+mostra o que vier depois.

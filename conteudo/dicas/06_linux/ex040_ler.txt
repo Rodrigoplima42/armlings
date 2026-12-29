@@ -1,0 +1,5 @@
+Logo depois do svc, a resposta dele ainda está em um registrador.
+~
+É o x0. Guarde-o antes que a próxima chamada passe por cima.
+~
+A linha é mov x19, x0

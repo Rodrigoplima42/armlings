@@ -1,0 +1,29 @@
+O que o compilador mudou de lugar
+
+O C tinha um i que ia de 0 a n. No Assembly, ele sumiu. O gcc percebeu que
+ele só servia para achar o endereço, e trocou por um endereço que anda
+sozinho e outro que marca o fim.
+
+    // for (i = 0; i < n; i++) ... lista[i]
+    // vira
+    // for (p = lista; p != fim; p++) ... *p
+
+O if também sumiu. O csel escolhe entre o número e zero, e a soma acontece
+sempre. Somar zero não muda nada, e não há salto para o processador
+adivinhar.
+
+A comparação do começo é a do exercício 20. O gcc a pôs porque a volta do
+laço só confere no fim.
+
+Repare no caminho de quem lê: primeiro o que entra, em x0, x1 e x2. Depois
+os laços, que são os saltos para trás. Só então o que cada um calcula.
+
+Um depurador e um bom desmontador ajudam bastante. O Ghidra, que é livre,
+tenta até escrever de volta um C parecido com o original.
+
+    $ aarch64-linux-gnu-objdump -d programa
+
+Este comando mostra o Assembly de qualquer programa pronto.
+
+Onde se erra: ler de cima para baixo como um texto. Assembly compilado se lê
+em blocos, de um rótulo a outro.

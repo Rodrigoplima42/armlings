@@ -1,0 +1,29 @@
+O a e o l que ninguém vê
+
+O ldaxr e o stlr têm uma letra a mais que o ldxr e o str. Ela não muda o
+valor lido nem o guardado. Muda a ordem.
+
+Um ARM não faz as leituras e escritas na ordem do programa. Se uma demora,
+ele adianta as outras. Para um thread sozinho, o resultado é o mesmo. Para
+quem olha de outro núcleo, as mudanças podem aparecer fora de ordem: o
+cadeado aberto antes de o saldo ter mudado.
+
+    // ldaxr   acquire: nada do que vem depois passa para antes dela
+    // stlr    release: nada do que vem antes passa para depois dela
+
+As duas juntas cercam o que está dentro do cadeado.
+
+Os processadores de Intel são mais rígidos, e lá muitos desses erros não
+aparecem. Programas com esse defeito rodaram anos sem problema e começaram a
+falhar quando foram levados para um ARM.
+
+O QEMU, em um computador de Intel, também não mostra esse defeito. Trocar o
+stlr por um str passaria neste exercício, e falharia de vez em quando em um
+celular.
+
+Este cadeado fica rodando enquanto espera, e gasta o processador. Os de
+verdade tentam um pouco e, se não der, pedem ao Linux para dormir até alguém
+abrir.
+
+Onde se erra: esquecer de soltar em algum dos caminhos, como o de um erro. O
+próximo que chegar espera para sempre.

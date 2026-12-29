@@ -1,0 +1,28 @@
+Multiplicar e aproveitar
+
+O mul é um apelido de outra instrução, o madd, que multiplica e soma de uma
+vez:
+
+    mov x5, #6
+    mov x6, #7
+    mov x7, #100
+    mul  x8, x5, x6         // x8 = 42
+    madd x8, x5, x6, x7     // x8 = 142
+
+O madd x8, x5, x6, x7 é x8 = x7 + x5 * x6. No mul, o último é o xzr, o
+registrador que sempre vale zero.
+
+Esse par aparece em todo lugar: a posição de um ponto na tela, o preço com
+frete, a soma de uma lista de produtos.
+
+Multiplicar por 2, 4, 8 e assim por diante nem precisa do mul. Em várias
+instruções, o último registrador pode ser deslocado de graça:
+
+    mov x5, #6
+    add x8, x5, x5, lsl #2  // x8 = 30
+
+Aqui, x5 mais x5 vezes 4 dá 5 vezes o x5. Os compiladores usam muito esse
+truque.
+
+Onde se erra: o resultado só tem 64 bits, e o que passa disso some sem
+aviso. Quem precisa da parte de cima usa o umulh.

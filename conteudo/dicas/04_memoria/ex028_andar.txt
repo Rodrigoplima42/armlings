@@ -1,0 +1,4 @@
+O x1 já começa em cima do primeiro número. Ele precisa ser lido antes de
+andar.
+~
+A linha é ldr x4, [x1], #8

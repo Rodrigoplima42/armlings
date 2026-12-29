@@ -1,0 +1,24 @@
+Um lugar, dois nomes
+
+O x5 e o w5 são o mesmo registrador. O que muda é quantos bits a instrução
+usa:
+
+    // x5   |--------------- 64 bits ---------------|
+    // w5                       |----- 32 bits -----|
+
+Há uma regra que vale sempre: escrever em um w zera a metade de cima do x.
+
+    mov x5, #-1     // x5 = 0xffffffffffffffff
+    mov w5, #7      // x5 = 7
+
+Por isso, copiar com w já serve para jogar a metade de cima fora.
+
+Os dois lados precisam ser do mesmo tamanho. mov x1, w2 não monta, e o
+montador até sugere a linha que aceitaria. Para passar de 32 para 64 bits há
+instruções próprias, e a próxima você vê no exercício 5.
+
+O int do C e do Java tem 32 bits, então código compilado usa muito os w. O
+long do Linux e todos os endereços têm 64, e usam os x.
+
+Onde se erra: pôr um endereço em um w. Metade dele se perde, e o programa
+cai quando tenta usá-lo.

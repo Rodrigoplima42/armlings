@@ -1,0 +1,34 @@
+Um algarismo por vez
+
+    // texto   conta          x0
+    //   1     0 * 10 + 1      1
+    //   9     1 * 10 + 9     19
+    //   9    19 * 10 + 9    199
+    //   9   199 * 10 + 9   1999
+
+É o contrário do exercício 31, que dividia por 10 e tirava os algarismos do
+fim. Aqui eles entram pelo começo.
+
+A conferência é aquela com uma comparação só. Depois de tirar '0', o que não
+é algarismo dá mais que 9, ou dá a volta e fica enorme:
+
+    mov w5, ' '
+    sub w5, w5, '0'
+    cmp w5, #9
+    b.hi nao_e              // salta
+    mov w6, #0
+    nao_e:
+
+Escrever o w2 zera a metade de cima do x2, e por isso ele pode entrar em uma
+conta de 64 bits sem mais cuidados.
+
+A função devolve duas coisas: o número, no x0, e onde parou, no x1. Quem
+chama continua dali. No C isso exige um truque, porque uma função só tem uma
+resposta. Em Assembly, é só combinar mais um registrador.
+
+A escrever_numero monta os algarismos na própria pilha. Ela abre 48 bytes,
+usa 16 para o x29 e o x30, e o resto é o rascunho, que desaparece sozinho na
+volta.
+
+Onde se erra: um número grande demais. Depois de uns 18 quintilhões, a conta
+dá a volta e ninguém avisa.

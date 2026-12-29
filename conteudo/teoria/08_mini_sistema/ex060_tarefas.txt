@@ -1,0 +1,30 @@
+O coração de um sistema
+
+O que você acabou de escrever se chama troca de contexto. É o que o Linux
+faz milhares de vezes por segundo, e é por isso que dá para ouvir música
+enquanto uma página carrega, mesmo com menos processadores que programas.
+
+    // relógio interrompe a primeira
+    // guarda tudo na pilha da primeira
+    // sp passa para a pilha da segunda
+    // recupera tudo da pilha da segunda
+    // eret: a segunda continua de onde estava
+
+A função entra com uma tarefa e sai com outra. Quem foi interrompida não
+percebe: do ponto de vista dela, o eret veio logo depois.
+
+A segunda tarefa nunca tinha rodado, então não havia nada para recuperar. O
+comando tarefas montou uma pilha falsa, como se ela tivesse sido
+interrompida na primeira linha. Todo sistema cria um processo novo assim.
+
+Decidir quem é a próxima é o trabalho do escalonador. O daqui só alterna
+entre duas. O do Linux olha quanto cada uma já usou e quem está com pressa.
+
+Você partiu de uma placa vazia e chegou a um sistema que lê comandos, se
+recupera de erros, conta o tempo e divide o processador. Os de verdade
+acrescentam memória separada para cada programa, discos e redes, mas o
+começo é este.
+
+Onde se erra: esquecer um registrador ao guardar. O programa interrompido
+falha de vez em quando, em lugares diferentes, e é um dos defeitos mais
+difíceis de achar.

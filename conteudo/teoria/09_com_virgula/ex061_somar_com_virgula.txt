@@ -1,0 +1,29 @@
+Como a vírgula cabe em bits
+
+É a notação científica, em base 2. Os 64 bits de um d se dividem em três
+partes:
+
+    // 1 bit      o sinal
+    // 11 bits    o expoente: onde está a vírgula
+    // 52 bits    os algarismos
+
+Por isso se diz que a vírgula flutua. O mesmo formato guarda a massa de um
+átomo e a de uma estrela, sempre com uns 16 algarismos certos.
+
+    fmov d5, #1.0
+    fmov x6, d5             // x6 = 0x3ff0000000000000
+
+O fmov entre um d e um x copia os bits sem mudar nada. Dá para ver que o 1.0
+não se parece com o 1.
+
+A conta de verdade também é outra. Para somar, o processador precisa alinhar
+as vírgulas, somar e ajustar o expoente. É uma parte separada do
+processador, com os seus próprios registradores.
+
+    // fadd  fsub  fmul  fdiv  fsqrt  fneg  fabs
+
+O fmov só aceita alguns números diretos, os que cabem em 8 bits, como 0.5,
+1.5 e 10. O 0.1 não está entre eles, e precisa vir da memória.
+
+Onde se erra: esquecer o f. O add com d é uma instrução de verdade, então
+ninguém reclama.

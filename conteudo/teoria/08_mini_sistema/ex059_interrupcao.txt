@@ -1,0 +1,26 @@
+Não ligue para nós, nós ligamos para você
+
+Uma interrupção é como o telefone tocar no meio do almoço. Você marca onde
+parou, atende e volta ao prato. O programa interrompido nem fica sabendo:
+todos os registradores são devolvidos, até as flags.
+
+    // relógio  ->  distribuidor  ->  porteiro  ->  processador
+
+Os avisos passam por um aparelho no meio, o GIC, que decide quais entregar e
+em que ordem. Cada um tem um número, e o deste relógio é 27. Quem atende
+precisa dizer quando terminou. Enquanto isso não acontece, os iguais a ele
+esperam.
+
+É assim que um computador faz muita coisa ao mesmo tempo. O teclado, o
+disco, a rede e o relógio trabalham por conta própria e interrompem quando
+têm algo. Entre uma interrupção e outra, o processador pode até dormir, com
+a instrução wfi, e é isso que faz a bateria durar.
+
+Aqui, o Trim! aparece no meio do espere 2, que está preso em um laço sem
+nenhuma chamada. Ninguém ali convidou o alarme.
+
+O processador desliga os avisos sozinho ao entrar na função, e o eret os
+liga de volta. Por isso ela pode trabalhar sem ser interrompida por outra.
+
+Onde se erra: demorar dentro dela. Enquanto não volta, o resto do sistema
+está parado.

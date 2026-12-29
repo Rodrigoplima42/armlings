@@ -1,0 +1,28 @@
+Ligar, apagar e inverter
+
+Cada operação serve para uma coisa:
+
+    // orr   liga os bits que estão na máscara
+    // and   apaga os que não estão nela
+    // eor   inverte os que estão
+    // bic   apaga os que estão: é o contrário do and
+
+    mov x5, #0b1100
+    orr x6, x5, #0b0110     // x6 = 0b1110
+    eor x6, x5, #0b0110     // x6 = 0b1010
+    bic x6, x5, #0b0110     // x6 = 0b1000
+
+O eor tem uma propriedade curiosa: aplicado duas vezes com o mesmo número,
+volta ao começo. Boa parte da criptografia se apoia nisso, porque a mesma
+chave que embaralha desembaralha.
+
+    mov x5, #1234
+    mov x6, #777
+    eor x5, x5, x6
+    eor x5, x5, x6          // x5 = 1234
+
+Os três nomes são os do ARM. Em outros lugares, o orr se chama or, e o eor,
+de exclusive or, se chama xor.
+
+Onde se erra: somar para ligar um bit. Funciona enquanto ele está apagado, e
+estraga os vizinhos quando já está ligado.

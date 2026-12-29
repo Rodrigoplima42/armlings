@@ -1,0 +1,3 @@
+O destino e a origem são o mesmo registrador, com o mesmo final.
+~
+A linha é neg v2.16b, v2.16b

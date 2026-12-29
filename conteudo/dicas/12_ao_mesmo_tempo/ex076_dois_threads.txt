@@ -1,0 +1,7 @@
+O stxr tem um registrador a mais, no começo, para a resposta: stxr w3, x2,
+[x0]
+~
+Depois dele, um cbnz com o w3 volta para tenta se a resposta não for 0.
+~
+As linhas são ldxr x2, [x0], add x2, x2, #1, stxr w3, x2, [x0] e cbnz w3,
+tenta

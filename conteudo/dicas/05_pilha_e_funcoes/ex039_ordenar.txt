@@ -1,0 +1,7 @@
+Os dois valores já estão em registradores, então não é preciso um terceiro
+lugar para a troca.
+~
+Para guardar dois de uma vez existe o stp. Se o ldp foi x3, x4, [x2], qual
+ordem inverte os dois?
+~
+A linha é stp x4, x3, [x2]

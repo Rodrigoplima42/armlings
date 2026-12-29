@@ -1,0 +1,25 @@
+O que é Assembly ARM
+
+O processador não entende C, Python nem Java. Ele entende bytes: um número
+quer dizer "some", outro quer dizer "salte". Assembly é esse mesmo conteúdo
+em palavras, uma linha para cada instrução.
+
+    add x0, x0, #5     →     00 14 00 91
+
+Aqui não há variáveis, if, listas nem textos prontos: você vai ver como cada
+um é feito.
+
+Cada tipo de processador tem o seu Assembly. Este curso é do ARM de 64 bits,
+também chamado de AArch64 ou ARM64: o dos celulares, do Raspberry Pi, dos
+Macs atuais e de boa parte dos servidores.
+
+O seu computador provavelmente não é um ARM. Não faz mal: um programa
+chamado QEMU faz o papel do processador, e tudo roda no Linux que você já
+tem.
+
+São 48 exercícios curtos, um projeto e 20 avançados. O projeto é um sistema
+que roda sozinho em uma placa, sem Linux nenhum por baixo. Não precisa saber
+nada de Assembly para começar.
+
+Duas teclas vão ajudar muito: x mostra o programa em câmera lenta, com o que
+cada instrução mudou, e b mostra os bytes de cada linha.

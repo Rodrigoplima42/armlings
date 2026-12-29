@@ -1,0 +1,27 @@
+O rabo do laço
+
+Todo código com SIMD tem esta forma: um laço largo para o grosso e um comum
+para o resto. Se você olhar o que o gcc gera para uma soma simples com -O3,
+vai achar os dois, e mais umas conferências para decidir por onde começar.
+
+    // 1 2 3 4 | 5 6 7 8 | 9 10
+    //  largo     largo     um a um
+
+Ler mais uma vez de quatro em quatro traria os vizinhos junto, o 1000 e o
+2000 deste exercício. Se a lista estivesse no fim da memória do programa,
+ele cairia.
+
+Quando a ordem não importa e repetir não faz mal, há um truque: a última
+leitura recua até caber, e passa de novo por alguns já vistos. Serve para
+achar o maior, mas não para somar.
+
+Os ARM mais novos têm o SVE, que resolve isso de outro jeito. Cada pedaço
+pode estar ligado ou desligado, e a última volta roda com alguns desligados.
+E o tamanho do registrador não é fixo: o mesmo programa usa 128 bits em um
+celular e 512 em um supercomputador.
+
+Para listas curtas, o NEON pode até perder para o laço comum, por causa da
+preparação. Medir é a única forma de saber.
+
+Onde se erra: testar só com listas de tamanho múltiplo de quatro. O rabo
+nunca roda, e o defeito fica esperando.

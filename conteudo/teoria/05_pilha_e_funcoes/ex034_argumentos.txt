@@ -1,0 +1,26 @@
+Um contrato entre estranhos
+
+O processador não sabe nada de argumentos. É um acordo, escrito em um
+documento da ARM que todos os compiladores seguem. Graças a ele, uma função
+em Rust pode chamar uma em C, que pode chamar a sua.
+
+    // x0 a x7      o que entra; o x0 também é o que sai
+    // x8           o número do pedido, no svc
+    // x9 a x15     rascunho: qualquer função pode estragar
+    // x19 a x28    quem usar precisa devolver como estava
+    // x29 e x30    a pilha de quem chamou, e para onde voltar
+
+Quando há mais de 8, os outros vão pela pilha. Um texto ou uma lista vão
+como endereço, e o tamanho vai junto, em outro registrador.
+
+O svc usa as mesmas posições, de x0 a x5. Por isso o endereço do texto ia no
+x1: ele é o segundo argumento de "escrever".
+
+    // escrever(1, texto, tamanho)
+    //          x0   x1      x2
+
+O x0 faz dois papéis: entra com o primeiro valor e sai com a resposta. O que
+você passou nele já não está lá depois.
+
+Onde se erra: contar que o x1 continue igual depois de um bl. Os de x0 a x18
+podem voltar com qualquer coisa.

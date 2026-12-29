@@ -1,0 +1,3 @@
+Quatro bytes são 32 bits. Qual é o nome do x2 de 32 bits?
+~
+Troque x2 por w2. O endereço, dentro dos colchetes, continua sendo um x.

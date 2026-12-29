@@ -1,0 +1,5 @@
+O salto pula a troca. Quando a troca não é necessária?
+~
+Ela não é necessária quando o x3 já é o maior.
+~
+Troque b.lt por b.gt

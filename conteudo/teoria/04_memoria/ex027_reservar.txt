@@ -1,0 +1,26 @@
+Lugar que não ocupa o arquivo
+
+O que está na .data faz parte do programa: cada byte vai para o disco. Na
+.bss só fica anotado quantos bytes reservar, e o Linux entrega tudo zerado
+quando o programa começa. Reservar 1 milhão de bytes ali não aumenta o
+arquivo.
+
+    .bss
+    total:
+        .skip 8
+    .text
+        adr x5, total
+        ldr x6, [x5]        // x6 = 0
+
+O .skip conta bytes, e não itens. Para 100 números de 4 bytes, são 400. Dá
+para deixar a conta por conta do montador: .skip 100 * 4
+
+Quem não sabe de antemão quanto vai precisar pede mais memória ao Linux com
+o programa já rodando. É o que o malloc do C e o new de outras linguagens
+fazem por baixo.
+
+O nome bss vem de um montador dos anos 50, e as letras queriam dizer algo
+como "bloco que começa em um símbolo". Ficou por costume.
+
+Onde se erra: reservar em itens. Com .skip 5 no lugar de 40, o segundo
+número já cai fora, em cima de outra coisa.

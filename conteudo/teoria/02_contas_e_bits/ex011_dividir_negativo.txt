@@ -1,0 +1,29 @@
+Quem decide o sinal é a instrução
+
+O registrador só tem bits. O mesmo conteúdo pode ser lido como -17 ou como
+18446744073709551599, e nada nele diz qual dos dois é. Quem escolhe é a
+instrução.
+
+O add, o sub e o mul não ligam para isso: dão os mesmos bits nos dois casos.
+A divisão, a comparação e o aumento de tamanho ligam, e por isso existem em
+duplas.
+
+    mov x5, #-20
+    mov x6, #3
+    sdiv x7, x5, x6     // x7 = -6
+
+O resultado é cortado na direção do zero: -20 dividido por 3 dá -6, e não
+-7. O Python faz diferente e arredonda para baixo.
+
+E dividir por zero? No ARM, não acontece nada: o resultado é zero, e o
+programa continua.
+
+    mov x5, #20
+    udiv x7, x5, xzr    // x7 = 0
+
+Nos processadores de Intel e AMD, isso derruba o programa. As linguagens que
+avisam sobre divisão por zero em um ARM fazem a conferência por conta
+própria, antes de dividir.
+
+Onde se erra: contar com a queda para descobrir um divisor errado. Aqui ele
+passa despercebido.

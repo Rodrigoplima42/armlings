@@ -1,0 +1,26 @@
+O desenho de um if com else
+
+Todo if com else vira esta forma, com dois rótulos e dois saltos:
+
+    //     cmp ...
+    //     b.xx  senao      salta se a condição é falsa
+    //     ...              a parte do "se"
+    //     b  depois        nunca cai na outra
+    // senao:
+    //     ...              a parte do "senão"
+    // depois:
+
+Um rótulo não é uma instrução. Ele não ocupa lugar nem impede nada: é só um
+nome para o endereço da linha seguinte. Quem vem de cima passa por ele sem
+notar.
+
+Com várias alternativas, a forma se repete: cada parte termina com um salto
+para o mesmo rótulo no fim.
+
+Os compiladores tentam pôr o caminho mais provável em linha reta, sem
+saltos. O processador lê as instruções adiantado, e um salto o faz mudar de
+rumo. Ele tenta adivinhar para onde vai, e quase sempre acerta. Quando erra,
+joga fora o que já tinha começado e perde uns dez ou quinze passos.
+
+Onde se erra: esquecer o b do meio. O programa não cai, só faz as duas
+partes, e a segunda apaga o resultado da primeira.

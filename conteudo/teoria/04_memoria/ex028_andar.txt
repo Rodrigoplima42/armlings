@@ -1,0 +1,30 @@
+Três formas de dizer onde
+
+    // [x1, #8]      lê 8 adiante, e o x1 não muda
+    // [x1, #8]!     anda 8, e lê onde chegou
+    // [x1], #8      lê onde está, e depois anda 8
+
+A posição do número conta a ordem: dentro dos colchetes, vale antes de ler;
+fora, depois. A exclamação diz que o x1 fica com o endereço novo.
+
+    .data
+    par:
+        .quad 5, 6
+    .text
+        adr x5, par
+        ldr x6, [x5], #8    // x6 = 5
+        ldr x7, [x5]        // x7 = 6
+        ldr x7, [x5, #-8]!  // x7 = 5
+
+É o mesmo que *p++ e *--p no C, e foi em máquinas com instruções assim que
+ele nasceu.
+
+Com o endereço andando, não é preciso guardar a posição nem multiplicar
+nada. Em troca, no fim do laço o x1 já não aponta para o começo da lista. Se
+ainda for precisar dele, copie-o antes.
+
+A última forma, com o número negativo e a exclamação, é a da pilha, que você
+vai ver na próxima parte.
+
+Onde se erra: o passo é em bytes. Em uma lista de .word ele é 4, e em um
+texto, 1.

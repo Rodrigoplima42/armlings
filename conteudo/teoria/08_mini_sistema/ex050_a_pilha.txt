@@ -1,0 +1,25 @@
+Antes da primeira função
+
+Um programa comum recebe tudo pronto: memória reservada, pilha, argumentos.
+Em uma placa vazia, as primeiras linhas de qualquer sistema são estas:
+
+- pôr o sp em um lugar livre;
+- zerar o que está na .bss;
+- só então chamar uma função.
+
+Aqui a .bss já vem zerada, porque é o QEMU que carrega o arquivo na memória.
+
+No Linux existe um arquivo em Assembly que faz esse começo para o ARM, o
+head.S. Assim que há uma pilha, ele salta para uma função em C, e quase todo
+o resto é C.
+
+Os 4096 bytes foram uma escolha. Se a pilha passar deles, ela entra pela
+.data, que vem antes, e apaga os textos. Não há ninguém para acusar. O Linux
+põe uma página proibida logo depois da pilha, justamente para que o excesso
+derrube o programa.
+
+O adr não pode pôr o endereço direto no sp. Por isso são duas linhas, com o
+x0 no meio.
+
+Onde se erra: apontar para o começo do lugar reservado, e não para o fim. A
+primeira coisa guardada já cai fora.

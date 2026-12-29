@@ -1,0 +1,27 @@
+O número do erro
+
+O Linux não tem exceções. A resposta e o erro vêm pelo mesmo lugar, o x0, e
+o que separa um do outro é o sinal:
+
+    //  3 ou mais   o arquivo aberto
+    // -2           não existe
+    // -13          sem permissão
+    // -21          é uma pasta
+
+As linguagens fazem essa conferência por você. O FileNotFoundError do Python
+começa com um -2 em um x0.
+
+O primeiro número livre é o 3, porque 0, 1 e 2 já são o teclado, a tela e os
+erros.
+
+O código de saída conta a história para quem chamou o programa. No terminal,
+ele fica em $?, e é o que o && olha para decidir se continua.
+
+    $ ./programa && echo deu certo
+
+No Linux de Intel existe uma chamada para abrir sem dizer a pasta, a 2.
+Quando o Linux chegou ao ARM de 64 bits, as chamadas antigas que já tinham
+uma substituta melhor ficaram de fora. Por isso o -100 aparece aqui.
+
+Onde se erra: usar b.lo, que não vê o sinal. Para ele, -2 é um número
+enorme, e o erro nunca é percebido.

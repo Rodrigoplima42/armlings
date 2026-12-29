@@ -1,0 +1,30 @@
+Não há conta entre pedaços
+
+No NEON, o primeiro pedaço de um só encontra o primeiro do outro. Não dá
+para dizer "multiplique todos por este número". Primeiro se espalha o
+número, e depois se faz a conta aos pares.
+
+    // v0     |  40  |  30  |  20  |  10  |
+    // v1     |   3  |   3  |   3  |   3  |
+    // vezes  | 120  |  90  |  60  |  30  |
+
+Isso se faz uma vez, antes do laço, e não a cada volta.
+
+Para uma constante pequena, o movi faz direto, sem passar por um w:
+
+    // movi v1.4s, #3
+
+Para pôr um valor em um pedaço só, diz-se qual, entre colchetes:
+
+    // mov v1.s[2], w5       o terceiro recebe o w5
+    // umov w5, v1.s[2]      e o caminho contrário
+
+O NEON tem muitas instruções para embaralhar pedaços: inverter, intercalar
+dois registradores, separar. Uma foto vem com vermelho, verde e azul
+alternados, e o ld3 já lê separando as três cores em três registradores.
+
+Uma multiplicação pode passar do tamanho do pedaço, e o que passa se perde.
+Quando isso importa, o smull devolve pedaços com o dobro do tamanho.
+
+Onde se erra: contar que escrever em um s preserve o resto. Escrever em s, d
+ou h zera todo o resto do v.

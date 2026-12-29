@@ -1,0 +1,5 @@
+É a mesma instrução que guarda um valor na memória, do exercício 25.
+~
+Como a letra está em um w, o registrador da linha também é um w.
+~
+A linha é str w0, [x1]

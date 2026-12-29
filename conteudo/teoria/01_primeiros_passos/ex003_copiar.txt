@@ -1,0 +1,26 @@
+Copiar não esvazia
+
+O nome vem de move, mas nada sai do lugar: a origem continua com o valor
+dela.
+
+    mov x5, #8
+    mov x6, x5      // x6 = 8, x5 = 8
+
+Para trocar os valores de dois registradores, é preciso um terceiro. Sem
+ele, a primeira cópia já apaga um dos dois:
+
+    mov x5, #10
+    mov x6, #20
+    mov x7, x5      // x7 = 10
+    mov x5, x6      // x5 = 20
+    mov x6, x7      // x6 = 10
+
+A ordem destino, origem vale para quase tudo no ARM. A exceção é guardar na
+memória, que você vai ver no exercício 25.
+
+A cópia é uma das coisas mais comuns em qualquer programa. Nos processadores
+novos ela quase não custa: eles só anotam que os dois nomes agora apontam
+para o mesmo valor.
+
+Onde se erra: ler da esquerda para a direita, como "leve x2 para x1". Pense
+no sinal de igual: quem está à esquerda é quem muda.

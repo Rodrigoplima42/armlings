@@ -1,0 +1,29 @@
+A resposta de 16 perguntas
+
+Não dá para saltar conforme um pedaço, porque os outros podem pensar
+diferente. Então, em vez de decidir, faz-se a conta para todos e apaga-se o
+que não vale.
+
+    // texto    a     r  a  r  a     a  m  a  ...
+    // cmeq    ff 00 ff 00 ff 00 ff 00 ff 00 ff ...
+
+Uma máscara dessas serve direto para um and, que deixa passar só os
+escolhidos. E o bsl escolhe, pedaço por pedaço, entre dois registradores: é
+o csel do NEON.
+
+    // cmgt v2.4s, v0.4s, v1.4s      onde v0 > v1
+    // bsl  v2.16b, v3.16b, v4.16b   ali o v3, e no resto o v4
+
+O -1 parece uma escolha estranha para "sim", mas ele é o único número com
+todos os bits ligados, e é disso que o and precisa. De quebra, subtrair a
+máscara de um contador soma 1 onde foi verdade.
+
+As funções de texto da biblioteca do C funcionam assim. A strlen de verdade
+procura o zero em 16 bytes por vez. O mesmo vale para achar uma palavra em
+um arquivo grande, ou o fim de uma linha.
+
+Cada pedaço aqui tem 8 bits, então a conta só vai até 255. Em um texto
+comprido, é preciso juntar de tempos em tempos em pedaços maiores.
+
+Onde se erra: procurar uma letra acentuada em .16b. Ela são dois bytes, e
+cada um é comparado sozinho.

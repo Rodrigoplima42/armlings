@@ -1,0 +1,3 @@
+O problema está na linha que diminui o x2.
+~
+Troque sub por subs

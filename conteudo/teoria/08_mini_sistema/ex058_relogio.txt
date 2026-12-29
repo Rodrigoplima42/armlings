@@ -1,0 +1,27 @@
+De onde vem o tempo
+
+Um cristal na placa vibra em um ritmo muito regular, e o contador soma as
+batidas. O cntfrq_el0 diz quantas há por segundo. Nesta placa são 62 milhões
+e meio.
+
+    // segundos = batidas que passaram / batidas por segundo
+
+É melhor que contar voltas de um laço. A velocidade de um laço muda de um
+processador para outro, e até no mesmo, quando ele esquenta e desacelera.
+Jogos antigos faziam isso, e ficaram impossíveis de jogar nos computadores
+mais novos.
+
+Subtrair o começo, em vez de comparar com o final, tem um motivo: se o
+contador um dia der a volta e recomeçar do zero, a conta continua certa.
+
+O el0 no nome é o nível de quem pode ler. Este é o mais baixo, o dos
+programas comuns. Os que acabam em el1 são só para o sistema.
+
+Aqui, no teste, o tempo é de mentira: o QEMU avança o relógio conforme as
+instruções, para o resultado ser sempre o mesmo. Com a tecla u, ele é de
+verdade.
+
+Durante a espera, a placa não faz mais nada. Nem dá para digitar. O próximo
+exercício resolve isso.
+
+Onde se erra: esperar em um laço sem ler o contador de novo a cada volta.

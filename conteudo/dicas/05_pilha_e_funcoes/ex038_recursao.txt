@@ -1,0 +1,7 @@
+O stp é como o str, com dois registradores antes do endereço: stp x5, x6,
+[sp, #-16]!
+~
+A ordem precisa ser a mesma nos dois lados. Onde o stp pôs o x0, o ldp lê o
+x1.
+~
+As linhas são stp x0, x30, [sp, #-16]! e ldp x1, x30, [sp], #16

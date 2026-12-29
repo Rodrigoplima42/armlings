@@ -1,0 +1,6 @@
+Dá para fazer com um mul e um add, ou com uma instrução só, da teoria do
+exercício 9.
+~
+Com duas: mul x0, x0, x3 e add x0, x0, x2
+~
+Com uma: madd x0, x0, x3, x2

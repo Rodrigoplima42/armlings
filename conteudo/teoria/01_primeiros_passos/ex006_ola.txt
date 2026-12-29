@@ -1,0 +1,26 @@
+O que é uma chamada ao Linux
+
+Um programa comum não pode mexer na tela, no disco nem na rede. Quem pode é
+o Linux, e o svc é a porta: o programa para, o Linux lê os registradores,
+faz o pedido e devolve o controle na linha seguinte.
+
+O nome vem de supervisor call, chamar o supervisor. Cada pedido tem um
+número, que vai no x8, e o que ele precisa vai do x0 em diante.
+
+O x1 leva um endereço, e não o texto, que não caberia em um registrador. O
+Linux vai até lá e copia quantos bytes o x2 disser.
+
+O ponto em . - texto quer dizer "o lugar em que estou". Logo depois do
+texto, menos o começo dele, dá o tamanho:
+
+    .data
+    dia:
+        .ascii "sexta"
+    .equ letras, . - dia
+    .text
+        mov x2, #letras     // x2 = 5
+
+O tamanho é em bytes, e não em letras. O "á" ocupa 2, e uma emoji ocupa 4.
+
+Onde se erra: usar os números de outro processador. No Linux de Intel,
+escrever é a chamada 1 e sair é a 60. No ARM são 64 e 93.

@@ -1,0 +1,31 @@
+A soma que se perde
+
+    // núcleo 1           núcleo 2           na memória
+    // lê 7                                       7
+    //                    lê 7                    7
+    // guarda 8                                   8
+    //                    guarda 8                8
+
+Foram duas somas, e o contador só andou uma. Chama-se condição de corrida,
+porque o resultado depende de quem chega primeiro.
+
+O defeito é traiçoeiro. Com poucas voltas, ele quase nunca aparece, e em um
+computador com um núcleo só é ainda mais raro.
+
+O contador++ do C e do Java é exatamente estes três passos, e tem o mesmo
+problema.
+
+O ldxr, de load exclusive, não tranca nada. Ele só marca o endereço. Se
+outro núcleo guardar ali, a marca some, e o stxr desiste. Não há espera:
+quem perdeu tenta de novo com o valor novo.
+
+    // lê marcando  ->  faz a conta  ->  guarda se a marca ainda está lá
+
+Entre os dois, só o mínimo: poucas instruções e nenhum outro acesso à
+memória. Senão a marca pode se perder sempre, e o laço não anda.
+
+Nesta parte, a tecla x não mostra os passos. Acompanhar um thread por vez
+mudaria justamente o que se quer ver.
+
+Onde se erra: voltar para o meio, depois do ldxr. É preciso ler de novo,
+porque o valor antigo já não vale.

@@ -1,0 +1,3 @@
+Compare a linha do x1 com a do x2. Falta um sinal em uma delas.
+~
+O destino e o valor são separados por vírgula: mov x2, #42

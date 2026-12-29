@@ -1,0 +1,4 @@
+O mov copia o que está no x1, que é só um endereço. O ldr precisa de
+colchetes em volta do x1.
+~
+A linha é ldr x2, [x1]

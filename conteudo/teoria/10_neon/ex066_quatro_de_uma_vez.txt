@@ -1,0 +1,31 @@
+Uma instrução, vários dados
+
+O nome geral é SIMD: single instruction, multiple data. O NEON é o do ARM, e
+todo ARM de 64 bits o tem.
+
+    // v0.16b    16 pedaços de 8 bits
+    // v0.8h      8 de 16
+    // v0.4s      4 de 32
+    // v0.2d      2 de 64
+
+O registrador é o mesmo. O final só diz onde ficam as divisões, e a conta de
+um pedaço nunca passa para o outro.
+
+    // v0     |   7   |  -3   |   5   |  -1   |
+    // v1     |  20   |   3   |  10   |   1   |
+    // soma   |  27   |   0   |  15   |   0   |
+
+O primeiro número da lista fica à direita, na parte de baixo do registrador.
+
+O d0 e o s0 que você já usou são o começo deste mesmo v0, e o q0 é ele
+inteiro. É q de quad: quatro palavras de 32 bits.
+
+Uma foto de 12 milhões de pontos tem 36 milhões de bytes. Clareá-la com um
+laço comum são 36 milhões de voltas. De 16 em 16, são pouco mais de 2
+milhões.
+
+Os compiladores tentam usar o NEON sozinhos quando o laço é simples. Quando
+não conseguem, alguém escreve à mão, e é o caso dos programas de vídeo.
+
+Onde se erra: a divisão errada. Com números pequenos e positivos, .2d dá o
+mesmo resultado, e o defeito fica escondido.

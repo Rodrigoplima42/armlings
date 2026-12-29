@@ -1,0 +1,31 @@
+Ler e guardar, e mais nada
+
+No ARM, só as instruções que começam com ld e st mexem na memória. Todas as
+outras trabalham nos registradores. Por isso, mudar um valor guardado são
+sempre três passos:
+
+    .data
+    saldo:
+        .quad 50
+    .text
+        adr x5, saldo
+        ldr x6, [x5]
+        add x6, x6, #20
+        str x6, [x5]        // saldo = 70
+
+Processadores assim são chamados de load/store. Nos de Intel, um add pode
+somar direto na memória, mas por dentro ele também faz os três passos.
+
+O tamanho segue a mesma regra da leitura: um x guarda 8 bytes, um w guarda
+4, o strh guarda 2 e o strb, 1.
+
+Entre os colchetes cabe uma distância, para chegar a um vizinho sem outro
+adr:
+
+    // str x2, [x1, #8]       8 bytes depois do x1
+
+Zero também se guarda direto, com o registrador que sempre vale zero: str
+xzr, [x1]
+
+Onde se erra: guardar com um x em um lugar de 4 bytes. Ele passa por cima do
+vizinho, e o erro só aparece bem depois, em outra parte do programa.

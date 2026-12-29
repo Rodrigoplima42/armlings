@@ -1,0 +1,31 @@
+Desmontar para entender
+
+O que você fez se chama engenharia reversa: descobrir o que um programa faz
+sem ter o código dele. É assim que se analisa um vírus, se recupera um
+formato de arquivo esquecido e se encontram falhas para corrigir.
+
+Existem desafios só disso, chamados de crackmes, feitos para treinar.
+
+    // 0x38 eor 0x55 = 0x6d    m
+    // 0x26 eor 0x55 = 0x73    s
+
+Embaralhar com eor não é segurança. A chave está dentro do programa, e quem
+tem o programa tem tudo. Só serve para a senha não aparecer para quem abre o
+arquivo e procura por textos.
+
+Um programa sério nem guarda a senha: guarda o resultado de uma conta que
+não dá para desfazer, o hash, e confere em um servidor, longe de quem está
+atacando.
+
+Os rótulos .L6 e .L7 foram inventados pelo gcc. O nome de uma variável do C
+não sobrevive à compilação, e o ponto na frente avisa que eles nem vão para
+a lista de nomes do arquivo.
+
+O bne sem ponto é o mesmo b.ne. É o jeito antigo, dos ARM de 32 bits, e o
+gcc ainda escreve assim.
+
+O laço para na primeira letra errada. Medindo o tempo da resposta, daria
+para descobrir a senha letra por letra, sem ler nada.
+
+Onde se erra: esquecer que a última parte confere o fim do texto. A senha
+certa com mais uma letra não passa.

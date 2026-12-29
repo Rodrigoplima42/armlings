@@ -1,0 +1,34 @@
+Dobrar a régua
+
+Para saber se um número está entre 5 e 12, o gcc empurra a faixa inteira
+para começar no zero:
+
+    // antes:     5 ... 12
+    // depois:    0 ... 7
+
+O que estava abaixo dela vira negativo e, sem sinal, um número gigantesco.
+Então basta perguntar se é menor ou igual a 7. É a ideia que você viu na
+teoria do exercício 30.
+
+    mov w5, #9
+    sub w5, w5, #5
+    cmp w5, #7
+    cset w6, ls             // x6 = 1
+    mov w5, #3
+    sub w5, w5, #5
+    cmp w5, #7
+    cset w6, ls             // x6 = 0
+
+Isso aparece por toda parte. É assim que ficam as perguntas "é um
+algarismo?" e "é uma letra?" em qualquer programa compilado. Ao ver um sub
+seguido de um cmp com ls ou hi, leia: está na faixa que começa no primeiro
+número e tem o tamanho do segundo.
+
+O cset no fim também é uma marca. Ele quer dizer que o C devolvia direto o
+resultado de uma comparação.
+
+Reconhecer esses desenhos é o que separa ler Assembly devagar de ler
+depressa. Quem estuda vírus e procura falhas em programas sem o código faz
+isso o dia todo.
+
+Onde se erra: ler o número do cmp como o limite. Ele é o tamanho da faixa.

@@ -1,0 +1,30 @@
+O s que avisa
+
+Quase toda conta tem duas versões, e só a que termina em s mexe nas flags:
+
+    mov x5, #1
+    sub  x5, x5, #1     // x5 = 0
+    subs x5, x5, #1     // x5 = -1
+    b.lt negativo       // salta
+    mov x6, #0
+    negativo:
+
+Parece um detalhe, mas é útil: dá para comparar, fazer outras contas no meio
+e só depois saltar, sem que elas estraguem a comparação. Em um processador
+Intel isso não é possível, porque lá quase toda conta mexe nas flags.
+
+O cmp é um subs que joga o resultado no xzr. Por isso, subtrair e comparar
+com zero cabem na mesma instrução.
+
+Contar para trás, até zero, poupa uma linha. Contando para a frente, é
+preciso somar e depois comparar com o limite:
+
+    mov x5, #0
+    conta:
+    add x5, x5, #1
+    cmp x5, #3
+    b.lt conta
+    mov x6, x5          // x6 = 3
+
+Onde se erra: esquecer o s. O laço usa as flags que sobraram de alguma
+comparação antiga, e ou não termina, ou sai na primeira volta.

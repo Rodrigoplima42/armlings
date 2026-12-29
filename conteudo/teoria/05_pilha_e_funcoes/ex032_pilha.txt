@@ -1,0 +1,31 @@
+Uma pilha de pratos
+
+O último a entrar é o primeiro a sair. Ela cresce para baixo: guardar
+diminui o sp, e recuperar aumenta.
+
+    mov x5, #1
+    mov x6, #2
+    str x5, [sp, #-16]!
+    str x6, [sp, #-16]!
+    ldr x7, [sp], #16       // x7 = 2
+    ldr x7, [sp], #16       // x7 = 1
+
+São as duas formas do exercício 28: andar antes, para guardar, e andar
+depois, para recuperar. Não existem push e pop no ARM de 64 bits.
+
+Como o passo mínimo é 16, o normal é aproveitar e guardar dois de uma vez. O
+stp guarda um par, e o ldp lê um par:
+
+    mov x5, #1
+    mov x6, #2
+    stp x5, x6, [sp, #-16]!
+    ldp x7, x8, [sp], #16   // x7 = 1, x8 = 2
+
+O que saiu da pilha continua na memória, só que abaixo do sp, à espera de
+que alguém escreva por cima.
+
+A exigência dos 16 deixa o processador ler dois registradores de uma vez sem
+se preocupar com as beiradas.
+
+Onde se erra: guardar em um caminho e não recuperar em outro. O sp fica
+torto, e o estrago aparece mais adiante.
