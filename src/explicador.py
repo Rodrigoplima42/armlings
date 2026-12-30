@@ -287,7 +287,7 @@ O nome não cabe nesta instrução. Um mov não serve para pegar o endereço de 
 """),
     (r"nenhuma instrução", """
 O arquivo só tem rótulos, dados ou comentários, e o processador não tem o que executar. Escreva as instruções depois do
-rótulo, na parte .text. Para recomeçar do original, use ./armlings recomecar e o número do exercício.
+rótulo, na parte .text. Para voltar ao código original, recomece o exercício.
 """),
     (r".", "O montador não entendeu esta linha. Compare-a com as outras do arquivo que usam a mesma instrução."),
 ]  # fmt: skip
