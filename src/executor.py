@@ -254,6 +254,8 @@ def _montar(exercicio, fonte, pasta):
             endereco = int(m[2], 16)
             if any(inicio <= endereco < fim for inicio, fim in texto):
                 enderecos.setdefault(endereco, int(m[1]))
+    if not enderecos:
+        return [Erro("o programa não tem nenhuma instrução")]
     return Montado(programa, texto, simbolos, enderecos, linhas)
 
 

@@ -285,6 +285,10 @@ _start: e ser anunciado no começo do arquivo, com .global _start
     (r"relocation truncated", """
 O nome não cabe nesta instrução. Um mov não serve para pegar o endereço de um lugar: quem faz isso é o adr.
 """),
+    (r"nenhuma instrução", """
+O arquivo só tem rótulos, dados ou comentários, e o processador não tem o que executar. Escreva as instruções depois do
+rótulo, na parte .text. Para recomeçar do original, use ./armlings recomecar e o número do exercício.
+"""),
     (r".", "O montador não entendeu esta linha. Compare-a com as outras do arquivo que usam a mesma instrução."),
 ]  # fmt: skip
 
