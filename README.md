@@ -39,6 +39,8 @@ sem Linux por baixo. No fim, uma parte avançada.
 | 76 a 78 | Avançado: dois threads no mesmo lugar da memória |
 | 79 e 80 | Avançado: estouro de buffer |
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-assembly-arm.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## O que instalar
 
 - QEMU, que faz o papel do processador e da placa ARM
